@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ΤΕΤΡΑΚΤΥΣ · Школа математики Елены Михалевой</title>
+
+<style>
+  :root{
+    --turquoise:#1abc9c;
+    --mint:#7fffd4;
+    --gold:#f4d35e;
+    --coral:#ff6b6b;
+
+    --bg-deep:#062e2a;
+    --bg-mid:#0a3f39;
+    --bg-soft:#0d5148;
+
+    --text:#eafff8;
+    --text-dim:#a9d8cc;
+
+    --card:rgba(255,255,255,.06);
+    --card-border:rgba(127,255,212,.22);
+    --shadow:0 18px 48px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html,body{height:100%;}
+
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    color:var(--text);
+    background:
+      radial-gradient(1100px 700px at 50% -10%, rgba(26,188,156,.28), transparent 60%),
+      radial-gradient(900px 600px at 85% 110%, rgba(127,255,212,.14), transparent 60%),
+      radial-gradient(700px 500px at 5% 60%, rgba(244,211,94,.08), transparent 60%),
+      linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-soft) 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ===== СНЕГ ===== */
+  #snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  /* ===== ЦЕНТР ===== */
+  main{
+    position:relative;
+    z-index:2;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:clamp(28px,6vw,80px) 16px;
+    gap:clamp(16px,2.6vw,26px);
+    min-height:100vh;
+  }
+
+  .glow{
+    position:absolute;
+    width:min(760px,96vw);
+    height:min(760px,96vw);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(244,211,94,.16) 0%, rgba(26,188,156,.10) 38%, transparent 70%);
+    filter:blur(10px);
+    animation:glowPulse 7s ease-in-out infinite;
+    pointer-events:none;
+    z-index:-1;
+  }
+  @keyframes glowPulse{
+    0%,100%{transform:scale(1);opacity:.9;}
+    50%{transform:scale(1.07);opacity:1;}
+  }
+
+  /* ===== ЛОГОТИП + ПОДПИСЬ ===== */
+  .brand-block{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+
+  .brand-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+
+  .dots{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    font-family:'Courier New', monospace;
+    font-size:clamp(9px,1.4vw,12px);
+    line-height:1;
+    color:var(--mint);
+    text-shadow:0 0 10px rgba(127,255,212,.5);
+  }
+  .dots span{letter-spacing:2px;}
+
+  .brand-name{
+    font-family:'Times New Roman', serif;
+    font-weight:700;
+    font-size:clamp(22px,3.6vw,34px);
+    letter-spacing:.2em;
+    color:var(--gold);
+    text-shadow:0 0 22px rgba(244,211,94,.4);
+  }
+
+  .brand-sub{
+    font-family:'Georgia', serif;
+    font-size:clamp(12px,1.8vw,16px);
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+
+  /* ===== ДАТА ===== */
+  .today{
+    font-family:'Courier New', monospace;
+    font-size:clamp(22px,4.4vw,44px);
+    font-weight:700;
+    letter-spacing:.06em;
+    color:var(--gold);
+    text-shadow:0 0 28px rgba(244,211,94,.45);
+    padding:10px 22px;
+    border-radius:16px;
+    background:rgba(244,211,94,.08);
+    border:1px solid rgba(244,211,94,.3);
+    backdrop-filter:blur(6px);
+  }
+
+  .title{
+    font-family:'Times New Roman', serif;
+    font-size:clamp(22px,3.6vw,34px);
+    font-weight:700;
+    color:var(--mint);
+    letter-spacing:.04em;
+    text-shadow:0 0 22px rgba(127,255,212,.35);
+  }
+
+  /* ===== ТАЙМЕР ===== */
+  .timer{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:clamp(8px,1.8vw,18px);
+    width:100%;
+    max-width:760px;
+  }
+
+  .cell{
+    position:relative;
+    border-radius:18px;
+    padding:clamp(14px,2.6vw,26px) 6px clamp(12px,2.2vw,22px);
+    background:var(--card);
+    border:1px solid var(--card-border);
+    box-shadow:
+      var(--shadow),
+      inset 0 1px 0 rgba(255,255,255,.18),
+      inset 0 -1px 0 rgba(0,0,0,.28);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    overflow:hidden;
+  }
+
+  .cell::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(120deg, transparent 30%, rgba(127,255,212,.12) 50%, transparent 70%);
+    transform:translateX(-120%);
+    animation:shine 4.5s ease-in-out infinite;
+  }
+  .cell:nth-child(2)::after{animation-delay:.6s;}
+  .cell:nth-child(3)::after{animation-delay:1.2s;}
+  .cell:nth-child(4)::after{animation-delay:1.8s;}
+  @keyframes shine{
+    0%,60%{transform:translateX(-120%);}
+    85%,100%{transform:translateX(120%);}
+  }
+
+  .num{
+    font-family:'Courier New', monospace;
+    font-size:clamp(30px,7vw,60px);
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    line-height:1;
+    color:#fff;
+    text-shadow:
+      0 0 22px rgba(244,211,94,.45),
+      0 0 60px rgba(244,211,94,.16);
+  }
+
+  .lbl{
+    margin-top:10px;
+    font-family:'Georgia', serif;
+    font-size:clamp(10px,1.5vw,13px);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+
+  .footer{
+    font-family:'Georgia', serif;
+    font-size:clamp(12px,1.7vw,15px);
+    color:var(--text-dim);
+    letter-spacing:.04em;
+  }
+  .footer b{color:var(--gold);font-weight:700;}
+
+  @media (max-width:520px){
+    .timer{gap:8px;}
+    .cell{border-radius:14px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;}
+    #snow{display:none;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- СНЕГ -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- ЦЕНТР -->
+  <main>
+    <div class="glow"></div>
+
+    <!-- ЛОГОТИП + ПОДПИСЬ -->
+    <div class="brand-block">
+      <div class="brand-row">
+        <div class="dots" aria-hidden="true">
+          <span>●</span>
+          <span>● ●</span>
+          <span>● ● ●</span>
+          <span>● ● ● ●</span>
+        </div>
+        <div class="brand-name">ΤΕΤΡΑΚΤΥΣ</div>
+      </div>
+      <div class="brand-sub">Школа математики Елены Михалевой</div>
+    </div>
+
+    <!-- СЕГОДНЯШНЕЕ ЧИСЛО -->
+    <div class="today" id="today">—</div>
+
+    <h1 class="title">До Нового года осталось…</h1>
+
+    <!-- ТАЙМЕР -->
+    <section class="timer" aria-live="polite">
+      <div class="cell"><div class="num" id="days">00</div><div class="lbl">дней</div></div>
+      <div class="cell"><div class="num" id="hours">00</div><div class="lbl">часов</div></div>
+      <div class="cell"><div class="num" id="minutes">00</div><div class="lbl">минут</div></div>
+      <div class="cell"><div class="num" id="seconds">00</div><div class="lbl">секунд</div></div>
+    </section>
+
+    <div class="footer">Пусть <b>2027</b> год будет волшебным ✨</div>
+  </main>
+
+<script>
+  /* ===== ДАТА СЕГОДНЯ ===== */
+  const months = ['января','февраля','марта','апреля','мая','июня',
+                  'июля','августа','сентября','октября','ноября','декабря'];
+  const now0 = new Date();
+  document.getElementById('today').textContent =
+    `${now0.getDate()} ${months[now0.getMonth()]} ${now0.getFullYear()}`;
+
+  /* ===== ТАЙМЕР ===== */
+  const elDays = document.getElementById('days');
+  const elHours = document.getElementById('hours');
+  const elMinutes = document.getElementById('minutes');
+  const elSeconds = document.getElementById('seconds');
+
+  function nextNewYear(now){
+    const y = now.getFullYear();
+    let target = new Date(y + 1, 0, 1, 0, 0, 0, 0);
+    if (target <= now) target = new Date(y + 2, 0, 1, 0, 0, 0, 0);
+    return target;
+  }
+
+  const pad = n => String(n).padStart(2,'0');
+
+  function tick(){
+    const now = new Date();
+    const target = nextNewYear(now);
+    let diff = Math.max(0, target - now);
+
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000);  diff -= h * 3600000;
+    const m = Math.floor(diff / 60000);    diff -= m * 60000;
+    const s = Math.floor(diff / 1000);
+
+    elDays.textContent = pad(d);
+    elHours.textContent = pad(h);
+    elMinutes.textContent = pad(m);
+    elSeconds.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ===== СНЕГ (canvas, сильный) ===== */
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    W = canvas.width = window.innerWidth * devicePixelRatio;
+    H = canvas.height = window.innerHeight * devicePixelRatio;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+  }
+
+  function makeFlake(){
+    const r = (Math.random() * 2.6 + 1.2) * devicePixelRatio;
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H - H,
+      r,
+      speed: (Math.random() * 1.6 + 1.2) * devicePixelRatio,
+      drift: (Math.random() - 0.5) * 0.8 * devicePixelRatio,
+      phase: Math.random() * Math.PI * 2,
+      swing: Math.random() * 0.02 + 0.008,
+      alpha: Math.random() * 0.5 + 0.5
+    };
+  }
+
+  function initSnow(){
+    resize();
+    const count = Math.round((window.innerWidth * window.innerHeight) / 9000);
+    flakes = Array.from({length: Math.min(420, Math.max(140, count))}, makeFlake);
+  }
+
+  function drawSnow(){
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes){
+      f.y += f.speed;
+      f.phase += f.swing;
+      f.x += Math.sin(f.phase) * f.drift;
+
+      if (f.y - f.r > H){
+        f.y = -f.r * 2;
+        f.x = Math.random() * W;
+      }
+      if (f.x < -20) f.x = W + 20;
+      if (f.x > W + 20) f.x = -20;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(234,255,248,${f.alpha})`;
+      ctx.shadowColor = 'rgba(127,255,212,0.55)';
+      ctx.shadowBlur = 8 * devicePixelRatio;
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(drawSnow);
+  }
+
+  if (!reduceMotion){
+    initSnow();
+    drawSnow();
+    window.addEventListener('resize', initSnow);
+  } else {
+    resize();
+  }
+</script>
+</body>
+</html>
