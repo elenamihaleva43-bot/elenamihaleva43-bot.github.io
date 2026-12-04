@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ΤΕΤΡΑΚΤΥΣ · Тренировки 15 минут</title>
+<style>
+:root{
+  --bg:#0b2e25; --card:#143d32; --deep:#08221b;
+  --text:#f0f0f0; --gold:#d4af37; --dim:#aa8c2c;
+  --soft:#a0c0b8; --ok:#7fc9a8;
+  --font:'Georgia','Times New Roman',serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);margin:0;padding:18px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto}
+h1{color:var(--gold);text-align:center;text-transform:uppercase;letter-spacing:5px;
+   border-bottom:2px solid var(--dim);padding-bottom:12px;margin:8px 0 6px;font-size:2em}
+h2{color:var(--gold);text-align:center;text-transform:uppercase;letter-spacing:2px;
+   border-bottom:2px solid var(--dim);padding-bottom:10px;margin-top:44px;font-size:1.25em}
+.intro{text-align:center;font-style:italic;color:var(--soft);margin-bottom:22px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
+.nav a{color:var(--gold);text-decoration:none;border:1px solid var(--dim);padding:6px 13px;
+       border-radius:20px;font-size:.85em;background:var(--card)}
+.nav a:hover{background:var(--gold);color:var(--deep)}
+.box{background:rgba(212,175,55,.09);border:1px solid var(--gold);padding:14px 18px;border-radius:8px;margin-bottom:22px}
+.box b{color:var(--gold)}
+.tip{background:rgba(212,175,55,.08);border-left:3px solid var(--gold);padding:9px 12px;border-radius:4px;margin-top:10px;font-size:.9em}
+.warn{background:rgba(200,80,60,.12);border-left:3px solid #c9705f;padding:10px 13px;border-radius:4px;font-size:.92em;margin-top:12px}
+
+/* ТАЙМЕР */
+.timer{background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:18px;text-align:center;margin-bottom:26px}
+.clock{font-size:3.4em;color:var(--gold);line-height:1.1;letter-spacing:2px}
+.phase{font-size:1.05em;letter-spacing:3px;text-transform:uppercase;color:var(--soft);min-height:1.6em}
+.phase.work{color:var(--gold)} .phase.rest{color:var(--ok)}
+.round{color:var(--soft);font-size:.9em;font-style:italic;margin-bottom:10px}
+.tbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+button{font-family:var(--font);background:none;border:1px solid var(--dim);color:var(--gold);
+       padding:8px 20px;border-radius:22px;cursor:pointer;font-size:.95em}
+button:hover{background:var(--gold);color:var(--deep)}
+.sets{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:.85em;color:var(--soft)}
+.sets label{display:flex;align-items:center;gap:6px}
+select,input[type=number]{font-family:var(--font);background:var(--deep);color:var(--gold);
+       border:1px solid var(--dim);border-radius:6px;padding:3px 6px}
+
+/* ДЕНЬ */
+.day{background:var(--card);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:18px 20px;margin-bottom:22px}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;
+       border-bottom:1px solid var(--dim);padding-bottom:10px;margin-bottom:14px}
+.dname{color:var(--gold);font-size:1.2em;text-transform:uppercase;letter-spacing:2px;margin:0}
+.dsub{font-size:.85em;color:var(--soft);font-style:italic}
+.done{display:flex;align-items:center;gap:8px;font-size:.85em;color:var(--ok);cursor:pointer}
+.done input{accent-color:var(--ok);transform:scale(1.2)}
+
+.ex{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed rgba(170,140,44,.3)}
+.ex:last-child{border-bottom:none}
+.fig{background:var(--deep);border:1px solid var(--dim);border-radius:8px;padding:6px;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{font-size:.72em;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.extxt h4{color:var(--gold);margin:0 0 6px;font-size:1.02em}
+.num{display:inline-block;background:var(--gold);color:var(--deep);width:22px;height:22px;line-height:22px;
+     text-align:center;border-radius:50%;font-size:.8em;margin-right:7px}
+.extxt ol{padding-left:20px;margin:6px 0}
+.extxt li{margin-bottom:5px;font-size:.94em}
+.err{color:#e0a89a;font-size:.88em;margin-top:6px}
+.easy{color:var(--ok);font-size:.88em;margin-top:4px}
+.sec{color:var(--soft);font-size:.85em;font-style:italic}
+@media(max-width:620px){.ex{grid-template-columns:1fr}.fig{max-width:220px;margin:0 auto}}
+
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--dim);border-radius:8px;overflow:hidden;font-size:.92em}
+th,td{padding:10px 12px;border-bottom:1px solid rgba(170,140,44,.3);text-align:left}
+th{background:var(--deep);color:var(--gold);text-transform:uppercase;font-size:.78em;letter-spacing:1px}
+tr:last-child td{border-bottom:none}
+.rest{background:var(--card);border:1px dashed var(--gold);border-radius:10px;padding:20px;text-align:center;margin-bottom:22px}
+.rest h3{color:var(--gold);margin:0 0 8px;letter-spacing:2px;text-transform:uppercase;font-size:1.05em}
+
+@media print{
+ body{background:#fff;color:#000;padding:0}
+ .nav,.timer,button{display:none}
+ .day,.fig,table,.rest,.box,.tip{background:#fff!important;border-color:#999!important;color:#000}
+ h1,h2,.dname,.extxt h4,th,.rest h3{color:#0b2e25!important;border-color:#0b2e25}
+ .intro,.dsub,.sec,.figcap{color:#444}
+ .day,.ex{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= БИБЛИОТЕКА ФИГУРОК (рисунок = вектор, работает офлайн) ======= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="sk" fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></g>
+
+<symbol id="f-jj" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="36" cy="30" r="7"/><path d="M36 37v27M36 44l-10 13M36 44l10 13M36 64l-5 34M36 64l5 34"/>
+  <circle cx="102" cy="26" r="7"/><path d="M102 33v27M102 40l-15-16M102 40l15-16M102 60l-15 38M102 60l15 38"/>
+  <path d="M84 12q18-8 36 0" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-run" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 100H126" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="72" cy="24" r="7"/><path d="M72 31v33"/>
+  <path d="M72 40l-13 9 5 11M72 40l14-7 5 11"/>
+  <path d="M72 64l-15 5 3 17M72 64l9 18-3 16"/>
+  <path d="M46 46h-9M46 56h-9" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-squat" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 100H128" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="58" cy="26" r="7"/><path d="M58 33l-5 31M53 42l24 5"/>
+  <path d="M53 64l22 5M75 69l-7 30M68 99h13"/>
+  <path d="M96 69h22" stroke="#aa8c2c" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <path d="M104 44v18m0 0l-4-5m4 5l4-5" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-mountain" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 100H130" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="30" cy="52" r="7"/>
+  <path d="M37 56l51 12M34 59l-6 39M28 98h-9"/>
+  <path d="M88 68l14 30M102 98h9"/>
+  <path d="M88 68l-16-4-6 16"/>
+  <path d="M60 84q-8-6-6-14" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-side" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 100H130" stroke="#aa8c2c" stroke-width="1.6"/>
+  <path d="M70 88v12" stroke="#aa8c2c" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <circle cx="70" cy="34" r="7"/><path d="M70 41v25M70 48l-13 8M70 48l13 8M70 66l-11 32M70 66l11 32"/>
+  <path d="M34 74q-12-10-2-20M106 74q12-10 2-20" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-lunge" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 100H130" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="66" cy="22" r="7"/><path d="M66 29v33M66 38l-8 14M66 38l8 14"/>
+  <path d="M66 62l24 12M90 74v25M90 99h12"/>
+  <path d="M66 62l-20 16M46 78l-4 20M42 98h-9"/>
+ </g>
+</symbol>
+
+<symbol id="f-bridge" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="24" cy="91" r="7"/>
+  <path d="M32 96l30-24M62 72l28 12M90 84l2 15M92 99h12"/>
+  <path d="M34 97l20-3"/>
+  <path d="M62 58v-12m0 0l-4 5m4-5l4 5" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-kick" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="28" cy="62" r="7"/>
+  <path d="M35 66l31 4M34 68l-4 30M30 98h-9M66 70v28M66 98h9"/>
+  <path d="M66 70l26-14 18-10"/>
+  <path d="M104 40q10 4 12 12" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-wall" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 100H130" stroke="#aa8c2c" stroke-width="1.6"/>
+  <path d="M34 12v88" stroke="#aa8c2c" stroke-width="2.4"/>
+  <circle cx="44" cy="30" r="7"/><path d="M40 37v29"/>
+  <path d="M40 66h30M70 66v33M70 99h12"/>
+  <path d="M42 46l16 10"/>
+ </g>
+</symbol>
+
+<symbol id="f-push" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="32" cy="50" r="7"/>
+  <path d="M39 54l58 20M97 74l22 22M119 96h8"/>
+  <path d="M42 58l-8 40M34 98h-9"/>
+  <path d="M20 62v22m0 0l-4-5m4 5l4-5" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-dip" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <path d="M18 62h30M24 62v37M44 62v37" stroke="#aa8c2c" stroke-width="2.4"/>
+  <circle cx="56" cy="34" r="7"/>
+  <path d="M54 41l-4 24M52 46l-16 16"/>
+  <path d="M50 65l28 8M78 73l6 25M84 98h12"/>
+ </g>
+</symbol>
+
+<symbol id="f-plank" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="30" cy="58" r="7"/>
+  <path d="M37 62l62 16M99 78l20 18M119 96h8"/>
+  <path d="M38 66l-6 32M32 98h20"/>
+  <path d="M46 56l52 14" stroke="#aa8c2c" stroke-width="1.4" stroke-dasharray="4 4"/>
+ </g>
+</symbol>
+
+<symbol id="f-bike" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="28" cy="86" r="7"/>
+  <path d="M36 92l26-6M40 88l14-16"/>
+  <path d="M62 86l14-20 14 12"/>
+  <path d="M62 86l30 6 18-4"/>
+  <path d="M56 70q10-4 18 4" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-boat" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="34" cy="72" r="7"/>
+  <path d="M41 78q26 12 52 4"/>
+  <path d="M40 76l-22-12M93 82l24-14"/>
+  <path d="M22 56q-6 4-6 10M114 60q6 4 6 10" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-burpee" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 100H134" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="22" cy="52" r="6"/><path d="M22 58v18M22 63l10 6M22 76l-6 22M22 76l7 22"/>
+  <circle cx="62" cy="66" r="6"/><path d="M68 70l22 6M66 72l-4 26M90 76l10 22"/>
+  <circle cx="116" cy="30" r="6"/><path d="M116 36v22M116 41l-9-12M116 41l9-12M116 58l-6 20M116 58l6 20"/>
+  <path d="M40 88h10M96 88h8" stroke="#aa8c2c" stroke-width="1.4"/>
+ </g>
+</symbol>
+
+<symbol id="f-fold" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 100H130" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="62" cy="60" r="7"/>
+  <path d="M70 54l14-16M76 40l-6 26"/>
+  <path d="M84 38l4 30M88 68l-2 30M86 98h13"/>
+  <path d="M70 66l-4 22" />
+ </g>
+</symbol>
+
+<symbol id="f-child" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="46" cy="84" r="7"/>
+  <path d="M53 88l24-14M77 74l16 22M93 96h10"/>
+  <path d="M42 88l-28 8"/>
+ </g>
+</symbol>
+
+<symbol id="f-cat" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="28" cy="60" r="7"/>
+  <path d="M35 64q28-16 55 2M34 66l-4 32M30 98h-9M90 66v32M90 98h9"/>
+  <path d="M46 44q14-8 28 0" stroke="#aa8c2c" stroke-width="1.6" stroke-dasharray="4 3"/>
+ </g>
+</symbol>
+
+<symbol id="f-neck" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 100H130" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="72" cy="30" r="8"/>
+  <path d="M70 38v30M70 46l-14 20M70 46l14 20M70 68l-6 30M70 68l6 30"/>
+  <path d="M66 24l-14 8" />
+  <path d="M56 18q-8 6-6 14" stroke="#aa8c2c" stroke-width="1.6"/>
+ </g>
+</symbol>
+
+<symbol id="f-twist" viewBox="0 0 140 110">
+ <g fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 100H132" stroke="#aa8c2c" stroke-width="1.6"/>
+  <circle cx="58" cy="42" r="7"/>
+  <path d="M58 49v27M58 56l-18 8M58 56l20-6"/>
+  <path d="M58 76l30 6M88 82l-6 16M58 76l-14 20M44 96h-10"/>
+ </g>
+</symbol>
+</defs></svg>
+
+<div class="wrap">
+
+<h1>ΤΕΤΡΑΚΤΥΣ</h1>
+<p class="intro">Тренировки на неделю · 15 минут в день · всё нарисовано и объяснено</p>
+
+<div class="nav">
+  <a href="#timer">⏱ Таймер</a><a href="#how">Как читать</a>
+  <a href="#mon">ПН</a><a href="#tue">ВТ</a><a href="#wed">СР</a><a href="#thu">ЧТ</a>
+  <a href="#fri">ПТ</a><a href="#sat">СБ</a><a href="#sun">ВС</a>
+  <a href="#pulse">Пульс</a><a href="#sos">Нет сил</a>
+</div>
+
+<div class="box">
+  <b>Главное правило:</b> 45 секунд работаем — 15 секунд отдыхаем. 5 упражнений = 1 круг (5 минут).
+  Всего <b>3 круга = ровно 15 минут</b>. Не считайте повторения, считайте только секунды: сделали сколько успели — уже молодец.<br>
+  <b>Разминка обязательна:</b> перед первым кругом 60 секунд походите на месте, покрутите плечами и тазом. Тогда 15 минут считаются с разминкой — берите 2 круга вместо 3, если время поджимает.
+</div>
+
+<!-- ================= ТАЙМЕР ================= -->
+<h2 id="timer">⏱ Таймер 45 / 15</h2>
+<div class="timer">
+  <div class="phase" id="phase">Готовы?</div>
+  <div class="clock" id="clock">00:45</div>
+  <div class="round" id="roundInfo">Круг 1 из 3 · упражнение 1 из 5</div>
+  <div class="tbtns">
+    <button id="start">▶ Старт</button>
+    <button id="pause">⏸ Пауза</button>
+    <button id="reset">↺ Сброс</button>
+    <button id="sound">🔔 Звук: вкл</button>
+  </div>
+  <div class="sets">
+    <label>Работа <select id="w"><option>30</option><option selected>45</option><option>60</option></select> сек</label>
+    <label>Отдых <select id="r"><option>10</option><option selected>15</option><option>20</option><option>30</option></select> сек</label>
+    <label>Упражнений <select id="e"><option>4</option><option selected>5</option><option>6</option></select></label>
+    <label>Кругов <select id="c"><option>1</option><option>2</option><option selected>3</option></select></label>
+  </div>
+  <div class="tip">Телефон поставьте на пол экраном к себе. Звук и голос подскажут, когда менять упражнение — смотреть на экран не нужно. Работает без интернета.</div>
+</div>
+
+<!-- ================= КАК ЧИТАТЬ ================= -->
+<h2 id="how">🖼 Как читать карточки</h2>
+<div class="box">
+  Слева — <b>схема движения</b>: человечек показывает положение тела, тонкие пунктирные линии — направление или уровень,
+  стрелка — куда двигаться. Справа — что делать по шагам, частая ошибка и облегчённый вариант.<br>
+  <b>Если тяжело — всегда берите зелёный вариант.</b> Он работает почти так же, а суставы целее.
+</div>
+
+<!-- ================= ПОНЕДЕЛЬНИК ================= -->
+<h2>📅 Неделя по дням</h2>
+
+<div class="day" id="mon">
+  <div class="dhead">
+    <h3 class="dname">Понедельник · Кардио</h3>
+    <span class="dsub">15 мин · 3 круга · задача: разогнать пульс после сидячего дня</span>
+    <label class="done"><input type="checkbox" data-id="d-mon"> сделала</label>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-jj"/></svg><div class="figcap">вместе → врозь</div></div>
+    <div class="extxt">
+      <h4><span class="num">1</span>Джампинг Джек <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Встаньте прямо, ноги вместе, руки по швам.</li>
+        <li>Прыжком расставьте ноги шире плеч, руки через стороны вверх — хлопок над головой.</li>
+        <li>Вторым прыжком вернитесь в исходное. Темп спокойный, дышите ровно.</li>
+      </ol>
+      <div class="err">✖ Приземляться на прямые ноги и на пятку — бьёт по коленям.</div>
+      <div class="easy">✔ Легче: без прыжка — шаг ногой в сторону + руки вверх. Соседи снизу вас поблагодарят.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-run"/></svg><div class="figcap">колено к поясу</div></div>
+    <div class="extxt">
+      <h4><span class="num">2</span>Бег на месте с высоким коленом <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Корпус вертикально, живот слегка втянут.</li>
+        <li>Поднимайте колено до уровня таза, ставьте стопу мягко на носок.</li>
+        <li>Руки работают как при обычном беге, согнуты в локтях.</li>
+      </ol>
+      <div class="err">✖ Отклоняться назад и «висеть» на пояснице.</div>
+      <div class="easy">✔ Легче: марш на месте без подскока, колено чуть ниже.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-squat"/></svg><div class="figcap">таз назад, до уровня стула</div></div>
+    <div class="extxt">
+      <h4><span class="num">3</span>Приседания в темпе <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Стопы на ширине плеч, носки чуть развёрнуты.</li>
+        <li>Отведите таз назад, будто садитесь на стул, руки вытяните вперёд.</li>
+        <li>Опуститесь до бедра параллельно полу (или выше), встаньте, оттолкнувшись пятками.</li>
+      </ol>
+      <div class="err">✖ Колени заваливаются внутрь, пятки отрываются от пола.</div>
+      <div class="easy">✔ Легче: приседайте до настоящего стула и сразу вставайте — глубина безопасная.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-mountain"/></svg><div class="figcap">колено к груди</div></div>
+    <div class="extxt">
+      <h4><span class="num">4</span>Альпинист <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Упор лёжа: ладони под плечами, тело одной линией от макушки до пяток.</li>
+        <li>Подтяните одно колено к груди, верните, сразу другое — как будто бежите в упоре.</li>
+        <li>Таз не поднимайте вверх, поясницу не проваливайте.</li>
+      </ol>
+      <div class="err">✖ Плечи уползают за ладони, попа «домиком».</div>
+      <div class="easy">✔ Легче: руки на диван или стол — угол меньше, нагрузка на плечи ниже. Темп медленный.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-side"/></svg><div class="figcap">через линию</div></div>
+    <div class="extxt">
+      <h4><span class="num">5</span>Боковые прыжки <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Представьте линию на полу перед собой.</li>
+        <li>Мягким прыжком на двух ногах переместитесь вправо, затем влево.</li>
+        <li>Колени чуть согнуты, приземление тихое.</li>
+      </ol>
+      <div class="err">✖ Приземляться шумно и на прямые ноги.</div>
+      <div class="easy">✔ Легче: широкие шаги в стороны без прыжка («конькобежец» шагом).</div>
+    </div>
+  </div>
+  <div class="tip">После 3 кругов — 1 минута ходьбы по комнате, пока пульс не успокоится. Сразу садиться за компьютер нельзя.</div>
+</div>
+
+<!-- ================= ВТОРНИК ================= -->
+<div class="day" id="tue">
+  <div class="dhead">
+    <h3 class="dname">Вторник · Ноги и ягодицы</h3>
+    <span class="dsub">15 мин · 3 круга · задача: включить мышцы, которые «спят» при сидении</span>
+    <label class="done"><input type="checkbox" data-id="d-tue"> сделала</label>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-squat"/></svg><div class="figcap">медленно вниз</div></div>
+    <div class="extxt">
+      <h4><span class="num">1</span>Приседания силовые <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Вниз — на 3 счёта, вверх — на 1. Медленное опускание и есть силовая работа.</li>
+        <li>Вес на всей стопе, колени смотрят туда же, куда носки.</li>
+        <li>В верхней точке сожмите ягодицы на секунду.</li>
+      </ol>
+      <div class="easy">✔ Легче: держитесь рукой за спинку стула — снимает нагрузку с поясницы.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-lunge"/></svg><div class="figcap">шаг назад</div></div>
+    <div class="extxt">
+      <h4><span class="num">2</span>Выпады назад <span class="sec">45 сек: 22 сек одна нога, 22 другая</span></h4>
+      <ol>
+        <li>Из положения стоя сделайте шаг назад одной ногой.</li>
+        <li>Опустите заднее колено к полу, переднее колено над пяткой, корпус вертикально.</li>
+        <li>Оттолкнитесь передней ногой и вернитесь. Меняйте ногу каждые 22 секунды.</li>
+      </ol>
+      <div class="err">✖ Шаг слишком короткий — переднее колено уходит далеко за носок.</div>
+      <div class="easy">✔ Легче: держитесь за стену, опускайтесь на половину амплитуды.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-bridge"/></svg><div class="figcap">таз вверх</div></div>
+    <div class="extxt">
+      <h4><span class="num">3</span>Ягодичный мостик <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Лягте на спину, колени согнуты, стопы на полу на ширине таза, пятки близко к ягодицам.</li>
+        <li>Упритесь пятками и поднимите таз до прямой линии «плечи–таз–колени».</li>
+        <li>Наверху сожмите ягодицы на 2 секунды, медленно опуститесь, не касаясь пола.</li>
+      </ol>
+      <div class="err">✖ Прогибаться в пояснице вместо работы ягодиц — толкайте таз пятками, а не спиной.</div>
+      <div class="easy">✔ Усложнить: одна нога выпрямлена вверх.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-kick"/></svg><div class="figcap">пятка к потолку</div></div>
+    <div class="extxt">
+      <h4><span class="num">4</span>Махи ногой назад <span class="sec">45 сек: по 22 сек</span></h4>
+      <ol>
+        <li>Встаньте на четвереньки: ладони под плечами, колени под тазом.</li>
+        <li>Согнутое колено 90° поднимайте пяткой к потолку, не выше линии спины.</li>
+        <li>Поясница неподвижна — работает только ягодица.</li>
+      </ol>
+      <div class="err">✖ Закидывать ногу высоко и прогибать поясницу — это уже нагрузка на позвоночник, а не на ягодицы.</div>
+      <div class="easy">✔ Легче: стоя, держась за стул, отводите прямую ногу назад на 20–30 см.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-wall"/></svg><div class="figcap">угол 90°, держим</div></div>
+    <div class="extxt">
+      <h4><span class="num">5</span>«Стульчик» у стены <span class="sec">45 сек статика</span></h4>
+      <ol>
+        <li>Прижмитесь спиной к стене, сделайте шаг вперёд.</li>
+        <li>Скользите вниз, пока бёдра не станут параллельны полу, колени 90°.</li>
+        <li>Спина плотно к стене, дышите ровно, держите.</li>
+      </ol>
+      <div class="err">✖ Колени дальше носков — подвиньте стопы вперёд.</div>
+      <div class="easy">✔ Легче: присядьте не так глубоко (угол 120°) или держите 20 секунд вместо 45.</div>
+    </div>
+  </div>
+  <div class="warn">Если колени «ноют» — уберите выпады и стульчик, оставьте мостик и махи. Ягодицы прокачаются и без нагрузки на коленный сустав.</div>
+</div>
+
+<!-- ================= СРЕДА ================= -->
+<div class="day" id="wed">
+  <div class="dhead">
+    <h3 class="dname">Среда · Восстановление</h3>
+    <span class="dsub">15 мин · без таймера · задача: снять зажимы шеи и поясницы от 13 часов сидения</span>
+    <label class="done"><input type="checkbox" data-id="d-wed"> сделала</label>
+  </div>
+  <div class="box" style="margin-bottom:14px">Здесь <b>нет счёта 45/15</b>. Каждую позу держим 60–90 секунд и глубоко дышим: вдох носом на 4 счёта, выдох ртом на 6. Никаких рывков и боли — только приятное натяжение.</div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-neck"/></svg><div class="figcap">наклон головы</div></div>
+    <div class="extxt">
+      <h4><span class="num">1</span>Шея и плечи <span class="sec">2 мин</span></h4>
+      <ol>
+        <li>Сядьте прямо.右手 положите на голову слева и мягко наклоните голову к правому плечу — 40 сек.</li>
+        <li>Повторите в другую сторону.</li>
+        <li>Затем 10 медленных кругов плечами назад.</li>
+      </ol>
+      <div class="err">✖ Тянуть силой и запрокидывать голову назад.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-cat"/></svg><div class="figcap">круглая ↔ прогнутая спина</div></div>
+    <div class="extxt">
+      <h4><span class="num">2</span>Кошка-корова <span class="sec">2 мин</span></h4>
+      <ol>
+        <li>На четвереньках. На выдохе округлите спину, подбородок к груди.</li>
+        <li>На вдохе плавно прогнитесь, грудь вперёд, взгляд чуть вверх.</li>
+        <li>10–12 медленных циклов, движение начинайте от копчика.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-child"/></svg><div class="figcap">тянемся руками вперёд</div></div>
+    <div class="extxt">
+      <h4><span class="num">3</span>Поза ребёнка <span class="sec">2 мин</span></h4>
+      <ol>
+        <li>Сядьте тазом на пятки, колени можно развести.</li>
+        <li>Вытяните руки далеко вперёд по полу, лоб опустите на коврик.</li>
+        <li>Дышите в спину, с каждым выдохом расслабляйте плечи.</li>
+      </ol>
+      <div class="easy">✔ Если таз не достаёт до пяток — подложите подушку между тазом и стопами.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-fold"/></svg><div class="figcap">складка, колени мягкие</div></div>
+    <div class="extxt">
+      <h4><span class="num">4</span>Наклон к ногам <span class="sec">2 мин</span></h4>
+      <ol>
+        <li>Стоя, колени чуть согнуты — так тянется мышца, а не связка.</li>
+        <li>На выдохе наклонитесь, дайте голове и рукам свободно повисеть.</li>
+        <li>Не пружиньте. Просто висите и дышите 60 секунд.</li>
+      </ol>
+      <div class="err">✖ Рывками доставать до пола — самая частая причина сорванной поясницы.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-twist"/></svg><div class="figcap">скрутка лёжа</div></div>
+    <div class="extxt">
+      <h4><span class="num">5</span>Скрутка лёжа <span class="sec">по 90 сек на сторону</span></h4>
+      <ol>
+        <li>Лягте на спину, руки в стороны, одно колено согните.</li>
+        <li>Уроните согнутое колено в противоположную сторону, голова смотрит на вытянутую руку.</li>
+        <li>Плечо старайтесь не отрывать от пола. Повторите на другую сторону.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ЧЕТВЕРГ ================= -->
+<div class="day" id="thu">
+  <div class="dhead">
+    <h3 class="dname">Четверг · Верх тела и пресс</h3>
+    <span class="dsub">15 мин · 3 круга · задача: осанка и крепкий корпус</span>
+    <label class="done"><input type="checkbox" data-id="d-thu"> сделала</label>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-push"/></svg><div class="figcap">тело одной линией</div></div>
+    <div class="extxt">
+      <h4><span class="num">1</span>Отжимания <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Ладони чуть шире плеч, тело прямое от макушки до пяток.</li>
+        <li>Опускайтесь на 2 счёта, грудь между ладонями, локти под углом ~45° к телу.</li>
+        <li>Выжмите себя вверх, не проваливая поясницу.</li>
+      </ol>
+      <div class="err">✖ Локти строго в стороны буквой «Т» — травмоопасно для плеча.</div>
+      <div class="easy">✔ Легче (рекомендую начать с этого): руки на подоконник, стол или диван. Чем выше опора — тем легче. С колен — тоже отлично.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-dip"/></svg><div class="figcap">локти назад</div></div>
+    <div class="extxt">
+      <h4><span class="num">2</span>Обратные отжимания от стула <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Сядьте на край устойчивого стула, ладони по бокам от таза, пальцы вперёд.</li>
+        <li>Сдвиньте таз вперёд, ноги согнуты, стопы на полу.</li>
+        <li>Согните локти назад, опуская таз на 10–20 см, и выжмите себя обратно.</li>
+      </ol>
+      <div class="err">✖ Опускаться слишком низко — плечо выходит из безопасного угла.</div>
+      <div class="easy">✔ Легче: стопы ближе к стулу и амплитуда совсем маленькая. Стул обязательно к стене, чтобы не уехал.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-plank"/></svg><div class="figcap">пунктир = линия тела</div></div>
+    <div class="extxt">
+      <h4><span class="num">3</span>Планка на локтях <span class="sec">45 сек (можно 3×15)</span></h4>
+      <ol>
+        <li>Локти под плечами, предплечья параллельно, ноги назад.</li>
+        <li>Подкрутите таз (копчик чуть «под себя»), втяните живот, сожмите ягодицы.</li>
+        <li>Смотрите в пол перед руками, шея — продолжение спины. Дышите!</li>
+      </ol>
+      <div class="err">✖ Провисшая поясница — сразу прекращайте, иначе заболит спина.</div>
+      <div class="easy">✔ Легче: планка с колен на полу или предплечья на диване. Лучше 3 раза по 15 сек, чем 45 через боль.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-bike"/></svg><div class="figcap">локоть к чужому колену</div></div>
+    <div class="extxt">
+      <h4><span class="num">4</span>«Велосипед» <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Лягте на спину, поясница прижата к полу, руки за головой без давления на шею.</li>
+        <li>Подтяните правое колено и поверните к нему левый локоть.</li>
+        <li>Смените сторону. Вторая нога выпрямляется низко над полом.</li>
+      </ol>
+      <div class="err">✖ Тянуть голову руками — работают мышцы живота, а не шея.</div>
+      <div class="easy">✔ Легче: руки вдоль тела, просто поочерёдно подтягивайте колени.</div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-boat"/></svg><div class="figcap">руки и ноги вверх</div></div>
+    <div class="extxt">
+      <h4><span class="num">5</span>«Лодочка» <span class="sec">45 сек</span></h4>
+      <ol>
+        <li>Лягте на живот, руки вытяните вперёд, лоб смотрит в пол.</li>
+        <li>Одновременно приподнимите руки, грудь и прямые ноги на 10–15 см.</li>
+        <li>Задержитесь 3 секунды, опуститесь. Это лучшее упражнение против «компьютерной» сутулости.</li>
+      </ol>
+      <div class="err">✖ Запрокидывать голову вверх — шея должна быть нейтральной.</div>
+      <div class="easy">✔ Легче: поднимайте только руки, потом только ноги, по очереди.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ПЯТНИЦА ================= -->
+<div class="day" id="fri">
+  <div class="dhead">
+    <h3 class="dname">Пятница · Круговая на всё тело</h3>
+    <span class="dsub">15 мин · 3 круга по 30 сек работа / 15 отдых · самый жиросжигающий день</span>
+    <label class="done"><input type="checkbox" data-id="d-fri"> сделала</label>
+  </div>
+  <div class="box" style="margin-bottom:14px">Сегодня в таймере поставьте <b>работа 30 сек</b>, отдых 15, упражнений 5, кругов 3. Темп выше, но каждое упражнение короче.</div>
+
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-squat"/></svg><div class="figcap">30 сек</div></div>
+    <div class="extxt"><h4><span class="num">1</span>Приседания</h4>
+      <div class="sec">Техника — как во вторник. Здесь темп быстрее, но глубина та же.</div></div>
+  </div>
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-push"/></svg><div class="figcap">30 сек</div></div>
+    <div class="extxt"><h4><span class="num">2</span>Отжимания от опоры</h4>
+      <div class="sec">Техника — как в четверг. Устали — увеличьте высоту опоры, но не останавливайтесь.</div></div>
+  </div>
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-jj"/></svg><div class="figcap">30 сек</div></div>
+    <div class="extxt"><h4><span class="num">3</span>Джампинг Джек</h4>
+      <div class="sec">Или шаги в стороны с руками вверх — пульс поднимется не хуже.</div></div>
+  </div>
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-plank"/></svg><div class="figcap">30 сек</div></div>
+    <div class="extxt"><h4><span class="num">4</span>Планка</h4>
+      <div class="sec">Держите ровно 30 секунд, таз подкручен, живот втянут.</div></div>
+  </div>
+  <div class="ex">
+    <div class="fig"><svg viewBox="0 0 140 110"><use href="#f-burpee"/></svg><div class="figcap">присед → упор → встал</div></div>
+    <div class="extxt">
+      <h4><span class="num">5</span>Берпи без прыжка <span class="sec">30 сек</span></h4>
+      <ol>
+        <li>Присели, поставили ладони на пол.</li>
+        <li>Шагом или лёгким прыжком отвели ноги назад — упор лёжа.</li>
+        <li>Вернули ноги, встали, подняли руки вверх. Без прыжка и без отжимания — это щадящий вариант.</li>
+      </ol>
+      <div class="easy">✔ Совсем тяжело: делайте только «присел — встал — руки вверх». 30 секунд такого тоже считаются.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= СУББОТА ================= -->
+<div class="rest" id="sat">
+  <h3>Суббота · Активность в удовольствие</h3>
+  <p>🚶‍♀️ <b>Прогулка 30–40 минут</b> в темпе «могу говорить, но петь уже трудно».<br>
+  Или 💃 <b>танцы дома под плейлист</b> — 4–5 треков подряд, и вы даже не заметите, что потренировались.</p>
+  <p class="sec">Дома весь день? Ходите по квартире во время звонков и разговоров по телефону — 3000 шагов набегут сами.</p>
+  <label class="done" style="justify-content:center"><input type="checkbox" data-id="d-sat"> сделала</label>
+</div>
+
+<!-- ================= ВОСКРЕСЕНЬЕ ================= -->
+<div class="rest" id="sun">
+  <h3>Воскресенье · Полный отдых</h3>
+  <p>🛁 Ничего не тренируем. Выспаться, ванна, книга, заготовки еды на неделю.</p>
+  <p class="sec">Мышцы восстанавливаются и тело меняется именно в дни отдыха — это часть плана, а не пропуск.</p>
+  <p><b>Единственная задача:</b> 5 минут потянуться перед сном (позы из среды) и лечь пораньше.</p>
+  <label class="done" style="justify-content:center"><input type="checkbox" data-id="d-sun"> отдохнула</label>
+</div>
+
+<!-- ================= ПУЛЬС ================= -->
+<h2 id="pulse">❤️ Пульс и безопасность в 54 года</h2>
+<table>
+  <tr><th>Зона</th><th>Пульс, уд/мин</th><th>Ощущения</th></tr>
+  <tr><td>Разминка</td><td>90–105</td><td>Дышу носом свободно</td></tr>
+  <tr><td><b>Рабочая зона (ваша цель)</b></td><td><b>105–130</b></td><td>Дышу часто, но могу сказать короткую фразу</td></tr>
+  <tr><td>Выше нормы — сбавить</td><td>135–150</td><td>Говорить не могу, темп снизить</td></tr>
+  <tr><td>Стоп</td><td>150+</td><td>Прекратить, походить, отдышаться</td></tr>
+</table>
+<div class="tip">Ориентир рассчитан для 54 лет: максимальный пульс ≈ 166, рабочая зона 60–75 % от него. Нет пульсометра — используйте «разговорный тест»: можете произнести фразу целиком — всё правильно.</div>
+<div class="warn"><b>Немедленно остановиться,</b> если появились: боль или давление в груди, головокружение, резкая нехватка воздуха, тошнота, потемнение в глазах, неровное сердцебиение. Это не «надо потерпеть» — это повод обратиться к врачу.<br><br>
+Если есть гипертония, проблемы с сердцем, суставами или позвоночником — покажите этот план врачу перед стартом. При повышенном давлении уберите прыжки, берите шаговые варианты и не задерживайте дыхание в планке и стульчике.</div>
+
+<!-- ================= SOS ================= -->
+<h2 id="sos">🆘 Версия «совсем нет сил» — 7 минут</h2>
+<div class="box">
+  Один круг вместо трёх. Это <b>не пропуск тренировки</b>, а её запланированный лёгкий вариант.<br><br>
+  <b>1.</b> Ходьба на месте — 60 сек<br>
+  <b>2.</b> Приседания к стулу — 45 сек<br>
+  <b>3.</b> Ягодичный мостик — 45 сек<br>
+  <b>4.</b> Отжимания от стены — 45 сек<br>
+  <b>5.</b> «Лодочка» — 45 сек<br>
+  <b>6.</b> Поза ребёнка — 90 сек<br><br>
+  Итого около 7 минут. Регулярность важнее интенсивности: 7 минут каждый день сильнее, чем 40 минут раз в две недели.
+</div>
+
+<div class="box">
+  <b>Три правила, чтобы не бросить:</b><br>
+  1. Коврик и форма — на видном месте с вечера. Решение принимается один раз, а не каждое утро.<br>
+  2. Тренировка сразу после работы, до душа — «потом» не наступает никогда при 13-часовом дне.<br>
+  3. Пропустили день — не догоняйте двойной нагрузкой. Просто продолжите со следующего дня по плану.
+</div>
+
+<p class="intro" style="margin-top:28px">ΤΕΤΡΑΚΤΥΣ · регулярность важнее идеальности</p>
+</div>
+
+<script>
+(function(){
+  /* ---------- галочки дней ---------- */
+  var boxes=document.querySelectorAll('.done input');
+  function saveD(){try{var s={};boxes.forEach(function(b){s[b.dataset.id]=b.checked});
+    localStorage.setItem('tetr_work',JSON.stringify(s));}catch(e){}}
+  try{var s=JSON.parse(localStorage.getItem('tetr_work')||'{}');
+    boxes.forEach(function(b){if(s[b.dataset.id])b.checked=true});}catch(e){}
+  boxes.forEach(function(b){b.addEventListener('change',saveD)});
+
+  /* ---------- таймер ---------- */
+  var W=document.getElementById('w'),R=document.getElementById('r'),
+      E=document.getElementById('e'),C=document.getElementById('c');
+  var clock=document.getElementById('clock'),phase=document.getElementById('phase'),
+      info=document.getElementById('roundInfo');
+  var t=null,left=45,mode='work',ci=1,ei=1,run=false,snd=true;
+
+  function fmt(n){var m=Math.floor(n/60),s=n%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+  function beep(f,d){
+    if(!snd)return;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+      window._ac=window._ac||new AC(); var ac=window._ac;
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.frequency.value=f;o.type='sine';o.connect(g);g.connect(ac.destination);
+      g.gain.setValueAtTime(.001,ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(.35,ac.currentTime+.02);
+      g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+      o.start();o.stop(ac.currentTime+d+.02);
+    }catch(e){}
+  }
+  function say(txt){
+    if(!snd||!window.speechSynthesis)return;
+    try{var u=new SpeechSynthesisUtterance(txt);u.lang='ru-RU';u.rate=1.05;
+        speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+  }
+  function paint(){
+    clock.textContent=fmt(left);
+    phase.textContent = mode==='work'?'Работаем':(mode==='rest'?'Отдых':'Готово!');
+    phase.className='phase '+(mode==='done'?'':mode);
+    info.textContent='Круг '+ci+' из '+C.value+' · упражнение '+ei+' из '+E.value;
+  }
+  function reset(){
+    clearInterval(t);run=false;mode='work';left=+W.value;ci=1;ei=1;paint();
+    document.getElementById('start').textContent='▶ Старт';
+  }
+  function tick(){
+    left--;
+    if(left<=3&&left>0)beep(660,.12);
+    if(left<=0){
+      if(mode==='work'){
+        if(ci>=+C.value&&ei>=+E.value){
+          mode='done';clearInterval(t);run=false;clock.textContent='✓';
+          phase.textContent='Готово! 15 минут сделаны';phase.className='phase rest';
+          info.textContent='Не забудьте минуту ходьбы и стакан воды';
+          beep(880,.5);say('Тренировка закончена. Молодец!');
+          document.getElementById('start').textContent='▶ Старт';return;
+        }
+        mode='rest';left=+R.value;beep(440,.35);say('Отдых');
+      }else{
+        ei++; if(ei>+E.value){ei=1;ci++;say('Круг '+ci);} else say('Следующее');
+        mode='work';left=+W.value;beep(880,.35);
+      }
+    }
+    paint();
+  }
+  document.getElementById('start').addEventListener('click',function(){
+    if(run)return;
+    if(mode==='done')reset();
+    run=true;this.textContent='● идёт';beep(880,.2);say('Начали');
+    t=setInterval(tick,1000);paint();
+  });
+  document.getElementById('pause').addEventListener('click',function(){
+    clearInterval(t);run=false;document.getElementById('start').textContent='▶ Продолжить';
+  });
+  document.getElementById('reset').addEventListener('click',reset);
+  document.getElementById('sound').addEventListener('click',function(){
+    snd=!snd;this.textContent=snd?'🔔 Звук: вкл':'🔕 Звук: выкл';
+  });
+  [W,R,E,C].forEach(function(el){el.addEventListener('change',reset)});
+  reset();
+})();
+</script>
+</body>
+</html>

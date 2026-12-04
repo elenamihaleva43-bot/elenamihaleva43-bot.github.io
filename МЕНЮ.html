@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню ΤΕΤΡΑΚΤΥΣ: всё под рукой</title>
+<style>
+    :root{
+        --bg:#0b2e25; --card:#143d32; --deep:#08221b;
+        --text:#f0f0f0; --gold:#d4af37; --gold-dim:#aa8c2c;
+        --soft:#a0c0b8; --ready:#7fc9a8;
+        --font:'Georgia','Times New Roman',serif;
+    }
+    *{box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:var(--font);margin:0;padding:18px;line-height:1.6;}
+    .container{max-width:960px;margin:0 auto;}
+    h1{color:var(--gold);text-align:center;text-transform:uppercase;letter-spacing:4px;
+       border-bottom:2px solid var(--gold-dim);padding-bottom:12px;margin:10px 0 6px;font-size:2em;}
+    h2{color:var(--gold);text-align:center;text-transform:uppercase;letter-spacing:2px;
+       border-bottom:2px solid var(--gold-dim);padding-bottom:10px;margin-top:45px;font-size:1.3em;}
+    .intro{text-align:center;font-style:italic;color:var(--soft);margin-bottom:25px;}
+
+    /* навигация */
+    .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:25px;}
+    .nav a{color:var(--gold);text-decoration:none;border:1px solid var(--gold-dim);
+           padding:6px 12px;border-radius:20px;font-size:.85em;background:var(--card);}
+    .nav a:hover{background:var(--gold);color:var(--deep);}
+
+    .rule{background:rgba(212,175,55,.10);border:1px solid var(--gold-accent,var(--gold));
+          padding:14px 18px;border-radius:8px;margin-bottom:25px;}
+    .rule b{color:var(--gold);}
+
+    /* покупки */
+    .shopping{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+    .cat{background:var(--card);border:1px solid var(--gold-dim);border-radius:8px;padding:16px;}
+    .cat h3{color:var(--gold);margin:0 0 12px;font-size:1.05em;text-transform:uppercase;
+            letter-spacing:1px;border-bottom:1px solid var(--gold-dim);padding-bottom:8px;}
+    .chk{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px;cursor:pointer;font-size:.95em;}
+    .chk input{accent-color:var(--gold);transform:scale(1.25);margin-top:5px;flex:none;}
+    .chk input:checked + span{text-decoration:line-through;color:var(--soft);}
+    .progress{text-align:center;color:var(--gold);margin:18px 0 0;font-style:italic;}
+    .btn{display:block;margin:12px auto 0;background:none;border:1px solid var(--gold-dim);
+         color:var(--soft);font-family:var(--font);padding:6px 16px;border-radius:20px;cursor:pointer;}
+    .btn:hover{color:var(--gold);border-color:var(--gold);}
+
+    /* карточка дня */
+    .day{background:var(--card);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;
+         padding:18px 20px;margin-bottom:22px;}
+    .day-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+              gap:10px;border-bottom:1px solid var(--gold-dim);padding-bottom:10px;margin-bottom:14px;}
+    .day-name{color:var(--gold);font-size:1.25em;text-transform:uppercase;letter-spacing:2px;margin:0;border:none;padding:0;}
+    .day-time{font-size:.85em;color:var(--soft);font-style:italic;}
+
+    .meal{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed rgba(170,140,44,.35);}
+    .meal:last-of-type{border-bottom:none;}
+    .meal-title{color:var(--gold);font-weight:bold;display:block;margin-bottom:4px;}
+    .badge{display:inline-block;font-size:.72em;letter-spacing:1px;padding:2px 9px;border-radius:12px;
+           margin-left:6px;vertical-align:middle;text-transform:uppercase;font-weight:normal;}
+    .b-ready{background:rgba(127,201,168,.15);color:var(--ready);border:1px solid var(--ready);}
+    .b-cook{background:rgba(212,175,55,.15);color:var(--gold);border:1px solid var(--gold-dim);}
+    .b-fast{background:rgba(240,240,240,.08);color:#ddd;border:1px solid #6b8a80;}
+    .grams{color:var(--soft);font-size:.9em;font-style:italic;}
+
+    details{background:var(--deep);border:1px solid var(--gold-dim);border-radius:6px;margin-top:8px;}
+    summary{padding:10px 14px;cursor:pointer;color:var(--gold);font-size:.92em;list-style:none;position:relative;}
+    summary::-webkit-details-marker{display:none;}
+    summary::after{content:'+';position:absolute;right:14px;top:6px;font-size:1.3em;color:var(--gold-dim);}
+    details[open] summary::after{content:'−';}
+    .inner{padding:12px 18px 16px;border-top:1px solid var(--gold-dim);font-size:.95em;}
+    .inner ol,.inner ul{padding-left:20px;margin:8px 0;}
+    .inner li{margin-bottom:7px;}
+    .ing{color:var(--soft);font-size:.92em;margin:0 0 8px;}
+    .tip{background:rgba(212,175,55,.08);border-left:3px solid var(--gold);padding:9px 12px;
+         border-radius:4px;margin-top:10px;font-size:.9em;}
+    .heat{color:var(--ready);font-size:.92em;margin:4px 0 0;}
+
+    table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--gold-dim);
+          border-radius:8px;overflow:hidden;font-size:.93em;}
+    th,td{padding:10px 12px;border-bottom:1px solid rgba(170,140,44,.3);text-align:left;vertical-align:top;}
+    th{background:var(--deep);color:var(--gold);text-transform:uppercase;font-size:.8em;letter-spacing:1px;}
+    tr:last-child td{border-bottom:none;}
+
+    .sos{background:var(--card);border:1px dashed var(--gold);border-radius:8px;padding:18px;margin-top:20px;}
+    .sos h3{color:var(--gold);margin:0 0 10px;text-transform:uppercase;letter-spacing:1px;font-size:1em;}
+
+    @media print{
+        body{background:#fff;color:#000;padding:0;}
+        .nav,.btn{display:none;}
+        .day,.cat,details,.inner,table,.sos,.rule{background:#fff!important;border-color:#999!important;color:#000;}
+        h1,h2,.day-name,.meal-title,summary,.cat h3,th{color:#0b2e25!important;border-color:#0b2e25;}
+        .grams,.day-time,.ing,.intro{color:#444;}
+        details{page-break-inside:avoid;}
+        details .inner{display:block!important;}
+        .day{page-break-inside:avoid;}
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>ΤΕΤΡΑΚΤΥΣ</h1>
+<p class="intro">Неделя без раздумий: открыла день — прочитала — сделала</p>
+
+<div class="nav">
+    <a href="#shop">🛒 Покупки</a>
+    <a href="#prep">⏱ Заготовки</a>
+    <a href="#mon">ПН</a><a href="#tue">ВТ</a><a href="#wed">СР</a>
+    <a href="#thu">ЧТ</a><a href="#fri">ПТ</a><a href="#sat">СБ</a><a href="#sun">ВС</a>
+    <a href="#sos">🆘 Нет сил</a>
+</div>
+
+<div class="rule">
+    <b>Как пользоваться:</b> в каждом дне три значка —
+    <span class="badge b-ready">готовое блюдо</span> только разогреть,
+    <span class="badge b-cook">готовим</span> рецепт прямо здесь,
+    <span class="badge b-fast">5 минут</span> собрать из готового.<br>
+    <b>Все веса мяса и рыбы — в сыром виде.</b> Крупа указана сухая, гарнир — готовый.
+</div>
+
+<!-- ================= ПОКУПКИ ================= -->
+<h2 id="shop">🛒 Список покупок</h2>
+<div class="shopping">
+    <div class="cat">
+        <h3>Белки</h3>
+        <label class="chk"><input type="checkbox" data-id="s1"><span>Куриное филе — 1 кг</span></label>
+        <label class="chk"><input type="checkbox" data-id="s2"><span>Рыба белая (минтай, хек, треска) — 600 г</span></label>
+        <label class="chk"><input type="checkbox" data-id="s3"><span>Яйца — 12 шт.</span></label>
+        <label class="chk"><input type="checkbox" data-id="s4"><span>Творог 5% — 900 г</span></label>
+        <label class="chk"><input type="checkbox" data-id="s5"><span>Йогурт греческий натуральный — 500 г</span></label>
+        <label class="chk"><input type="checkbox" data-id="s6"><span>Кефир 1% — 1 л <i>(для «овсянки в банке»)</i></span></label>
+    </div>
+    <div class="cat">
+        <h3>Крупы</h3>
+        <label class="chk"><input type="checkbox" data-id="s7"><span>Овсянка «Геркулес» (варить 5–15 мин) — 400 г</span></label>
+        <label class="chk"><input type="checkbox" data-id="s8"><span>Гречка — 300 г</span></label>
+        <label class="chk"><input type="checkbox" data-id="s9"><span>Рис бурый — 200 г</span></label>
+    </div>
+    <div class="cat">
+        <h3>Овощи</h3>
+        <label class="chk"><input type="checkbox" data-id="s10"><span>Кабачок — 2 шт. средних (~700 г)</span></label>
+        <label class="chk"><input type="checkbox" data-id="s11"><span>Морковь — 4 шт. (~400 г)</span></label>
+        <label class="chk"><input type="checkbox" data-id="s12"><span>Лук репчатый — 3 шт.</span></label>
+        <label class="chk"><input type="checkbox" data-id="s13"><span>Помидоры черри — 400 г</span></label>
+        <label class="chk"><input type="checkbox" data-id="s14"><span>Шпинат свежий или замороженный — 300 г</span></label>
+        <label class="chk"><input type="checkbox" data-id="s15"><span>Огурцы — 2 шт.</span></label>
+        <label class="chk"><input type="checkbox" data-id="s16"><span>Капуста белокочанная — небольшой кусок ~300 г</span></label>
+        <label class="chk"><input type="checkbox" data-id="s17"><span>Чеснок — 1 головка</span></label>
+    </div>
+    <div class="cat">
+        <h3>Фрукты и прочее</h3>
+        <label class="chk"><input type="checkbox" data-id="s18"><span>Яблоки — 8 шт.</span></label>
+        <label class="chk"><input type="checkbox" data-id="s19"><span>Бананы — 2 шт.</span></label>
+        <label class="chk"><input type="checkbox" data-id="s20"><span>Лимон — 1 шт.</span></label>
+        <label class="chk"><input type="checkbox" data-id="s21"><span>Масло оливковое — 1 бутылка</span></label>
+        <label class="chk"><input type="checkbox" data-id="s22"><span>Корица молотая — 1 пакетик</span></label>
+        <label class="chk"><input type="checkbox" data-id="s23"><span>Соль, чёрный перец, сушёные травы</span></label>
+        <label class="chk"><input type="checkbox" data-id="s24"><span>Фольга или пергамент для противня</span></label>
+    </div>
+</div>
+<p class="progress" id="prog"></p>
+<button class="btn" id="reset">Сбросить галочки</button>
+
+<!-- ================= ЗАГОТОВКИ ================= -->
+<h2 id="prep">⏱ Когда что готовить</h2>
+<table>
+    <tr><th>Когда</th><th>Что делаем</th><th>Время</th></tr>
+    <tr><td><b>Воскресенье вечер</b><br>(до старта)</td><td>Курица 1 кг в духовку • Суп-пюре большая кастрюля • Гречка • 6 яиц варёных</td><td>~50 мин, из них активных 20</td></tr>
+    <tr><td><b>Среда вечер</b></td><td>Рыба 600 г + овощи в духовку</td><td>25 мин, активных 7</td></tr>
+    <tr><td><b>Четверг вечер</b></td><td>Рис (варится сам) • Запеканка в микроволновке</td><td>25 мин, активных 5</td></tr>
+    <tr><td><b>Пятница вечер</b></td><td>Тушёные овощи на субботу</td><td>15 мин, активных 5</td></tr>
+    <tr><td>Остальные дни</td><td>Только разогреть и собрать</td><td>3–7 мин</td></tr>
+</table>
+<div class="tip">💡 Ставьте таймер на телефоне и уходите по делам — духовка и кастрюля работают без вас. Это и есть весь секрет.</div>
+
+<!-- ================= ПОНЕДЕЛЬНИК ================= -->
+<h2>📅 Меню по дням</h2>
+
+<div class="day" id="mon">
+    <div class="day-head">
+        <h3 class="day-name">Понедельник</h3>
+        <span class="day-time">Активной готовки: ~7 минут</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Завтрак <span class="badge b-cook">готовим 5 мин</span></span>
+        Овсянка с яблоком и корицей <span class="grams">— готовой каши ~250 г</span>
+        <details>
+            <summary>Рецепт: овсянка с яблоком (плита или микроволновка)</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> хлопья 50 г (5 ст. л. с горкой) • вода 200 мл • яблоко 1 шт. • щепотка соли • корица</p>
+                <ol>
+                    <li>Воду с солью доведите до кипения в маленькой кастрюльке.</li>
+                    <li>Всыпьте хлопья, помешайте, убавьте огонь до минимума.</li>
+                    <li>Варите 5–7 минут, изредка помешивая.</li>
+                    <li>Пока варится — яблоко помойте и нарежьте кубиками ~1 см, кожуру оставьте.</li>
+                    <li>Снимите с огня, вмешайте яблоко и корицу, накройте крышкой на 2 минуты.</li>
+                </ol>
+                <div class="tip">⚡ <b>Быстрее:</b> хлопья + вода в глубокую тарелку → микроволновка 2 мин → перемешать, добавить яблоко → ещё 1 мин.<br>
+                🥣 <b>Совсем без готовки:</b> вечером в банку 50 г хлопьев + 150 мл кефира + тёртое яблоко + корица, в холодильник. Утром просто достать.</div>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — первое <span class="badge b-ready">готовое блюдо</span></span>
+        Суп-пюре из кабачка <span class="grams">— 250 мл (1 половник)</span>
+        <p class="heat">▸ Достать из холодильника, перелить в тарелку, микроволновка 1,5–2 минуты. Готовили в воскресенье.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — второе <span class="badge b-ready">готовое блюдо</span></span>
+        Курица запечённая + гречка <span class="grams">— курица 150 г готовой + гречка 150 г (5–6 ст. л.)</span>
+        <p class="heat">▸ Оба продукта из воскресных заготовок. Разогреть вместе 2 минуты, сверху 1 ч. л. йогурта или каплю масла, чтобы не было сухо.</p>
+        <details>
+            <summary>Если заготовок нет: курица + гречка с нуля</summary>
+            <div class="inner">
+                <p class="ing"><b>Курица:</b> филе 500 г • соль, перец, сушёные травы • 1 ч. л. масла</p>
+                <ol>
+                    <li>Духовку включите на 200 °C.</li>
+                    <li>Филе обсушите бумажным полотенцем, натрите солью, перцем, травами.</li>
+                    <li>Противень застелите фольгой, выложите филе.</li>
+                    <li>Запекайте 25–30 минут. Готовность: сок при проколе прозрачный.</li>
+                    <li>Дайте остыть 10 минут, нарежьте и уберите в контейнер.</li>
+                </ol>
+                <p class="ing" style="margin-top:12px;"><b>Гречка:</b> крупа 100 г (½ стакана) • вода 200 мл • соль</p>
+                <ol>
+                    <li>Крупу переберите, промойте в холодной воде.</li>
+                    <li>Залейте водой, посолите, доведите до кипения.</li>
+                    <li>Минимальный огонь, крышка, 15 минут — не открывать и не мешать.</li>
+                    <li>Выключите, дайте постоять 5 минут. Выход ~300 г = 2 порции.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — десерт <span class="badge b-cook">готовим 4 мин</span></span>
+        Печёное яблоко с корицей <span class="grams">— 1 шт. (~150 г)</span>
+        <details>
+            <summary>Рецепт: печёное яблоко в микроволновке</summary>
+            <div class="inner">
+                <ol>
+                    <li>Яблоко помойте, вырежьте сердцевину ножом (можно оставить whole — тогда просто наколите вилкой в 3 местах).</li>
+                    <li>Положите в глубокую миску, накройте тарелкой.</li>
+                    <li>Микроволновка на максимум 3–4 минуты — яблоко станет мягким.</li>
+                    <li>Посыпьте корицей. Сахар не нужен.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Ужин <span class="badge b-fast">5 минут</span></span>
+        Салат «Зелёный» со шпинатом и яйцом <span class="grams">— ~200 г</span>
+        <details>
+            <summary>Рецепт: салат «Зелёный»</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> шпинат 100 г • яйцо варёное 1 шт. (из заготовки) • масло оливковое 1 ч. л. • лимонный сок ½ ч. л. • соль, перец</p>
+                <ol>
+                    <li>Шпинат промойте. Замороженный — залейте кипятком на 1 минуту, отожмите.</li>
+                    <li>Крупные листья порвите руками, мелкие оставьте целыми.</li>
+                    <li>Яйцо очистите, нарежьте кубиками.</li>
+                    <li>Смешайте, заправьте маслом с лимоном, посолите, поперчите.</li>
+                </ol>
+                <div class="tip">Если после ужина голодно — добавьте ещё 1 варёное яйцо или стакан кефира. Это не сломает дефицит.</div>
+            </div>
+        </details>
+    </div>
+</div>
+
+<!-- ================= ВТОРНИК ================= -->
+<div class="day" id="tue">
+    <div class="day-head">
+        <h3 class="day-name">Вторник</h3>
+        <span class="day-time">Активной готовки: ~7 минут</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Завтрак <span class="badge b-cook">готовим 7 мин</span></span>
+        Яичница с помидорами черри <span class="grams">— 2 яйца + черри 100 г</span>
+        <details>
+            <summary>Рецепт: яичница с черри</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> яйца 2 шт. • черри 100 г (5–6 шт.) • масло ½ ч. л. • соль, перец</p>
+                <ol>
+                    <li>Черри разрежьте пополам.</li>
+                    <li>Сковороду на средний огонь, масло, выложите черри срезом вниз — 2 минуты.</li>
+                    <li>Разбейте сверху 2 яйца, посолите, поперчите.</li>
+                    <li>Накройте крышкой и держите 3–4 минуты — белок схватится, желток останется мягким.</li>
+                </ol>
+                <div class="tip">Не хотите мыть сковороду? Разбейте яйца с черри в кружку, накройте тарелкой → микроволновка 1,5 минуты.</div>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — первое <span class="badge b-ready">готовое блюдо</span></span>
+        Суп-пюре из кабачка <span class="grams">— 250 мл</span>
+        <p class="heat">▸ Разогреть 2 минуты. Второй день из воскресной кастрюли.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — второе <span class="badge b-ready">готовое блюдо</span></span>
+        Курица + гречка <span class="grams">— 150 г + 150 г</span>
+        <p class="heat">▸ Последние порции воскресной заготовки. Разогреть 2 минуты.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — десерт <span class="badge b-fast">1 минута</span></span>
+        Творог с ягодами или корицей <span class="grams">— творог 150 г</span>
+        <p class="heat">▸ Просто выложить в пиалу, посыпать корицей. Готовить нечего.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Ужин <span class="badge b-fast">2 минуты</span></span>
+        Творог с йогуртом <span class="grams">— творог 150 г + йогурт 50 г</span>
+        <details>
+            <summary>Как сделать вкусно, а не «сухо»</summary>
+            <div class="inner">
+                <ol>
+                    <li>Творог разомните вилкой с йогуртом — получится нежная кремовая масса.</li>
+                    <li>Добавьте корицу или несколько размороженных ягод.</li>
+                    <li>Хочется слаще — ½ ч. л. мёда, не больше.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+</div>
+
+<!-- ================= СРЕДА ================= -->
+<div class="day" id="wed">
+    <div class="day-head">
+        <h3 class="day-name">Среда</h3>
+        <span class="day-time">Активной готовки: ~12 минут (вечером духовка работает сама)</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Завтрак <span class="badge b-cook">готовим 5 мин</span></span>
+        Овсянка с бананом <span class="grams">— хлопья 50 г + банан 1 шт.</span>
+        <details>
+            <summary>Рецепт: овсянка с бананом</summary>
+            <div class="inner">
+                <ol>
+                    <li>Хлопья 50 г + вода 200 мл + щепотка соли → микроволновка 2 минуты (или плита 5–7 мин).</li>
+                    <li>Половину банана разомните вилкой и вмешайте в горячую кашу — она станет сладкой без сахара.</li>
+                    <li>Вторую половину нарежьте кружочками сверху, посыпьте корицей.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — первое <span class="badge b-ready">готовое блюдо</span></span>
+        Суп-пюре, последний день <span class="grams">— 250 мл</span>
+        <p class="heat">▸ Разогреть 2 минуты. Если суп закончился — просто кружка горячего бульона или чая без сахара.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — второе <span class="badge b-cook">готовим сегодня</span></span>
+        Рыба запечённая с овощами <span class="grams">— рыба 150 г + овощи 150 г</span>
+        <details open>
+            <summary>Рецепт: рыба с овощами в духовке (сразу на 3 дня)</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> рыба 600 г • кабачок ½ шт. • морковь 1 шт. • лимон ¼ шт. • масло 1 ч. л. • соль, перец, травы</p>
+                <ol>
+                    <li>Духовку включите на 180 °C.</li>
+                    <li>Кабачок и морковь нарежьте кружочками ~5 мм, выложите на противень с фольгой, сбрызните маслом.</li>
+                    <li>Рыбу посолите, поперчите, положите сверху на овощи.</li>
+                    <li>Сбрызните лимонным соком, положите 2 тонких ломтика лимона сверху.</li>
+                    <li>Запекайте 20–25 минут. Рыба готова, когда легко разделяется вилкой на пласты.</li>
+                    <li>Разделите на 3 части: на сегодня, на четверг и на пятницу (в салат). Уберите в контейнеры.</li>
+                </ol>
+                <div class="tip">💡 Пока духовка работает — вы свободны. Это единственная «готовка» на среду.</div>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — десерт <span class="badge b-fast">0 минут</span></span>
+        Яблоко свежее <span class="grams">— 1 шт.</span>
+        <p class="heat">▸ Помыть и съесть.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Ужин <span class="badge b-fast">5 минут</span></span>
+        Салат «Витаминный» с яйцом <span class="grams">— ~200 г</span>
+        <details>
+            <summary>Рецепт: салат «Витаминный» (хрустящий)</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> огурец ½ шт. (~80 г) • черри 5–6 шт. (~80 г) • капуста тонко нашинкованная 40 г (или тёртая морковь) • яйцо варёное 1 шт. • масло 1 ч. л. или йогурт 1 ст. л. • соль, перец</p>
+                <ol>
+                    <li>Огурец нарежьте полукружьями, черри — пополам.</li>
+                    <li>Капусту нашинкуйте тонко и помните руками с щепоткой соли — станет мягкой и сочной.</li>
+                    <li>Яйцо нарежьте кубиками.</li>
+                    <li>Всё смешайте, заправьте, попробуйте на соль.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+</div>
+
+<!-- ================= ЧЕТВЕРГ ================= -->
+<div class="day" id="thu">
+    <div class="day-head">
+        <h3 class="day-name">Четверг</h3>
+        <span class="day-time">Активной готовки: ~8 минут</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Завтрак <span class="badge b-ready">готовое блюдо</span></span>
+        Варёные яйца + яблоко <span class="grams">— 2 яйца + 1 яблоко</span>
+        <p class="heat">▸ Яйца сварены в воскресенье. Достать, очистить, посолить. 1 минута.</p>
+        <details>
+            <summary>Если яйца закончились: как сварить вкрутую</summary>
+            <div class="inner">
+                <ol>
+                    <li>Яйца положите в кастрюлю, залейте холодной водой на 2 см выше.</li>
+                    <li>Доведите до кипения, убавьте огонь до среднего.</li>
+                    <li>Варите 9 минут от момента закипания.</li>
+                    <li>Сразу переложите в холодную воду на 3 минуты — тогда легко чистятся.</li>
+                </ol>
+                <div class="tip">Сварите сразу 6 штук — хватит до конца недели. Хранить в холодильнике в скорлупе до 5 дней.</div>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — первое <span class="badge b-fast">2 минуты</span></span>
+        Лёгкий бульон с зеленью <span class="grams">— 250 мл</span>
+        <details>
+            <summary>Рецепт: быстрый бульон без варки мяса</summary>
+            <div class="inner">
+                <ol>
+                    <li>В кружку: ½ ч. л. сушёных трав, немного мелко нарезанного шпината, щепотка соли, перец.</li>
+                    <li>Залейте 250 мл кипятка, накройте блюдцем на 3 минуты.</li>
+                    <li>Если остался суп-пюре — просто разогреть его, это ещё проще.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — второе <span class="badge b-ready">готовое блюдо</span></span>
+        Рыба с овощами <span class="grams">— рыба 150 г + овощи 150 г</span>
+        <p class="heat">▸ Со среды. Микроволновка 1,5 минуты на средней мощности, чтобы рыба не стала резиновой. Сверху лимон.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — десерт <span class="badge b-fast">1 минута</span></span>
+        Йогурт греческий <span class="grams">— 150 г</span>
+        <p class="heat">▸ Выложить в пиалу, добавить корицу.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Ужин <span class="badge b-cook">готовим 5 мин</span></span>
+        Творожная запеканка в микроволновке <span class="grams">— порция 150 г</span>
+        <details>
+            <summary>Рецепт: запеканка за 5 минут (без духовки)</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> творог 150 г • яйцо 1 шт. • овсяные хлопья 1 ст. л. (10 г) • корица • щепотка соли</p>
+                <ol>
+                    <li>В кружке или небольшой миске разомните творог вилкой.</li>
+                    <li>Вбейте яйцо, всыпьте хлопья, корицу, соль. Перемешайте до однородности.</li>
+                    <li>Дайте постоять 2 минуты — хлопья набухнут.</li>
+                    <li>Микроволновка на максимум 3–4 минуты. Готово, когда верх схватился и не липнет.</li>
+                    <li>Дайте остыть 2 минуты, ешьте прямо из кружки или переверните на тарелку.</li>
+                </ol>
+                <div class="tip">Посуда должна быть глубокой — масса поднимается. Смажьте стенки каплей масла, тогда легко вынется.</div>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Вечером, пока отдыхаете <span class="badge b-cook">фон 25 мин</span></span>
+        Рис на пятницу и субботу
+        <details>
+            <summary>Рецепт: рассыпчатый бурый рис</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> рис 100 г (½ стакана) • вода 250 мл • соль</p>
+                <ol>
+                    <li>Рис промойте в холодной воде 2–3 раза.</li>
+                    <li>Залейте водой, посолите, доведите до кипения.</li>
+                    <li>Самый малый огонь, крышка, 25–30 минут (бурый рис варится дольше белого).</li>
+                    <li>Выключите и дайте постоять под крышкой 5 минут. Выход ~300 г = 2 порции.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+</div>
+
+<!-- ================= ПЯТНИЦА ================= -->
+<div class="day" id="fri">
+    <div class="day-head">
+        <h3 class="day-name">Пятница</h3>
+        <span class="day-time">Активной готовки: ~10 минут</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Завтрак <span class="badge b-cook">готовим 5 мин</span></span>
+        Овсянка с яблоком <span class="grams">— хлопья 50 г + яблоко 1 шт.</span>
+        <p class="heat">▸ Рецепт тот же, что в понедельник: хлопья + 200 мл воды → микроволновка 2 мин → яблоко кубиками + корица → ещё 1 мин.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — первое <span class="badge b-cook">готовим 20 мин (на 3 дня)</span></span>
+        Суп-пюре из кабачка, вторая кастрюля <span class="grams">— 250 мл</span>
+        <details>
+            <summary>Рецепт: суп-пюре (порций: 4)</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> кабачок 1 шт. (~350 г) • морковь 1 шт. • лук 1 шт. • чеснок 1 зубчик • вода ~600 мл • соль, перец • масло 1 ч. л.</p>
+                <ol>
+                    <li>Овощи почистите и нарежьте крупными кубиками — размер не важен, всё равно блендерить.</li>
+                    <li>Сложите в кастрюлю, залейте водой так, чтобы едва покрывала.</li>
+                    <li>Доведите до кипения, убавьте огонь, варите 15–20 минут под крышкой — морковь должна легко протыкаться ножом.</li>
+                    <li>Слейте примерно половину отвара в кружку (не выливайте! им будете регулировать густоту).</li>
+                    <li>Пробейте погружным блендером 30–60 секунд до гладкости. Нет блендера — разомните толкушкой для картошки.</li>
+                    <li>Посолите, добавьте продавленный чеснок, ложку масла. Если густо — подлейте отвар.</li>
+                </ol>
+                <div class="tip">Разлейте по 2 контейнерам: один в холодильник (пт, сб), второй в морозилку — достанете в воскресенье.</div>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — второе <span class="badge b-ready">готовое блюдо</span></span>
+        Курица + рис <span class="grams">— курица 150 г + рис 150 г</span>
+        <p class="heat">▸ Рис сварен в четверг. Курица — последняя порция из воскресной заготовки (если её нет, ниже рецепт на 15 минут).</p>
+        <details>
+            <summary>Если курицы не осталось: быстрая курица на сковороде</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> филе 300 г • масло 1 ч. л. • соль, перец, паприка</p>
+                <ol>
+                    <li>Филе нарежьте поперёк на полоски толщиной 1,5 см — так готовится вдвое быстрее.</li>
+                    <li>Посолите, поперчите, посыпьте паприкой.</li>
+                    <li>Сковорода на сильный огонь, масло, выложите кусочки в один слой.</li>
+                    <li>Жарьте 3 минуты не трогая, переверните, ещё 3–4 минуты под крышкой.</li>
+                </ol>
+                <div class="tip">Сделайте 300 г — вторую половину съедите в субботу.</div>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — десерт <span class="badge b-fast">0 минут</span></span>
+        Банан <span class="grams">— 1 шт.</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Ужин <span class="badge b-fast">3 минуты</span></span>
+        Салат со шпинатом и рыбой <span class="grams">— ~200 г</span>
+        <details>
+            <summary>Рецепт: тёплый салат с рыбой</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> шпинат 100 г • рыба запечённая 100 г (со среды) • черри 4 шт. • масло 1 ч. л. • лимон • перец</p>
+                <ol>
+                    <li>Шпинат промойте (замороженный — обдайте кипятком и отожмите).</li>
+                    <li>Рыбу разомните вилкой на крупные хлопья, слегка подогрейте 30 секунд.</li>
+                    <li>Черри разрежьте пополам, добавьте к шпинату.</li>
+                    <li>Сверху рыба, заправка маслом с лимоном, перец. Соль почти не нужна — рыба уже солёная.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Вечером за 15 минут <span class="badge b-cook">на субботу</span></span>
+        Тушёные кабачки с морковью
+        <details>
+            <summary>Рецепт: тушёные овощи (2 порции)</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> кабачок 1 шт. • морковь 1 шт. • лук ½ шт. • чеснок 1 зубчик • масло 1 ч. л. • вода 100 мл • соль, перец, травы</p>
+                <ol>
+                    <li>Лук мелко нарежьте, морковь — полукружьями, кабачок — кубиками 2 см.</li>
+                    <li>В сковороду масло, лук и морковь, средний огонь, 5 минут помешивая.</li>
+                    <li>Добавьте кабачок, влейте воду, посолите.</li>
+                    <li>Крышка,小火 10 минут. Кабачок даст свой сок.</li>
+                    <li>Откройте крышку, добавьте чеснок и травы, дайте лишней влаге выпариться 2 минуты.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+</div>
+
+<!-- ================= СУББОТА ================= -->
+<div class="day" id="sat">
+    <div class="day-head">
+        <h3 class="day-name">Суббота</h3>
+        <span class="day-time">Активной готовки: ~7 минут</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Завтрак <span class="badge b-cook">готовим 7 мин</span></span>
+        Яичница с овощами <span class="grams">— 2 яйца + овощи 100 г</span>
+        <details>
+            <summary>Рецепт: яичница с тем, что есть</summary>
+            <div class="inner">
+                <p class="ing"><b>Нужно:</b> яйца 2 шт. • черри 4 шт. + шпинат горсть (или пара ложек вчерашних тушёных овощей) • масло ½ ч. л. • соль</p>
+                <ol>
+                    <li>Овощи прогрейте на сковороде 2 минуты.</li>
+                    <li>Разбейте сверху яйца, посолите.</li>
+                    <li>Крышка, 3–4 минуты на среднем огне.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — первое <span class="badge b-ready">готовое блюдо</span></span>
+        Суп-пюре <span class="grams">— 250 мл</span>
+        <p class="heat">▸ Из пятничной кастрюли. Разогреть 2 минуты.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — второе <span class="badge b-ready">готовое блюдо</span></span>
+        Курица + рис <span class="grams">— 150 г + 150 г</span>
+        <p class="heat">▸ Всё готово с четверга–пятницы. Разогреть 2 минуты, добавить ложку йогурта с чесноком как соус.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — десерт <span class="badge b-cook">4 минуты</span></span>
+        Печёное яблоко с корицей <span class="grams">— 1 шт.</span>
+        <p class="heat">▸ Наколоть вилкой, в миску под тарелку, микроволновка 3–4 минуты, корица.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Ужин <span class="badge b-ready">готовое блюдо</span></span>
+        Тушёные кабачки с морковью <span class="grams">— 250 г</span>
+        <p class="heat">▸ Приготовлены в пятницу. Разогреть 2 минуты. Хотите сытнее — добавьте варёное яйцо.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Бонус дня</span>
+        🚶‍♀️ Прогулка 30–40 минут или танцы под плейлист — вместо тренировки.
+    </div>
+</div>
+
+<!-- ================= ВОСКРЕСЕНЬЕ ================= -->
+<div class="day" id="sun">
+    <div class="day-head">
+        <h3 class="day-name">Воскресенье</h3>
+        <span class="day-time">Активной готовки: ~20 минут — это заготовки на новую неделю</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Завтрак <span class="badge b-fast">2 минуты</span></span>
+        Творог с яблоком <span class="grams">— творог 150 г + яблоко 1 шт.</span>
+        <details>
+            <summary>Сборка</summary>
+            <div class="inner">
+                <ol>
+                    <li>Яблоко натрите на крупной тёрке или нарежьте мелкими кубиками.</li>
+                    <li>Смешайте с творогом, добавьте корицу и ложку йогурта.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — первое <span class="badge b-ready">готовое блюдо</span></span>
+        Суп-пюре <span class="grams">— 250 мл</span>
+        <p class="heat">▸ Достаньте контейнер из морозилки утром — к обеду как раз оттает. Разогреть 2 минуты.</p>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — второе <span class="badge b-cook">готовим 25 мин</span></span>
+        Рыба запечённая <span class="grams">— 150 г + свежие овощи</span>
+        <details>
+            <summary>Рецепт: рыба на противне (одновременно с заготовками)</summary>
+            <div class="inner">
+                <ol>
+                    <li>Духовка 180 °C — она уже включена для курицы, готовьте вместе.</li>
+                    <li>Рыбу 150–200 г посолите, поперчите, сбрызните лимоном.</li>
+                    <li>На фольгу, 20 минут. Гарнир сегодня не нужен — только салат.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Обед — десерт <span class="badge b-fast">0 минут</span></span>
+        Фрукт по выбору <span class="grams">— яблоко или остатки банана</span>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Ужин <span class="badge b-fast">5 минут</span></span>
+        Лёгкий салат <span class="grams">— ~200 г</span>
+        <details>
+            <summary>Рецепт: салат «что осталось»</summary>
+            <div class="inner">
+                <ol>
+                    <li>Основа: шпинат или тонко нашинкованная капуста — 100 г.</li>
+                    <li>Добавьте огурец и черри — ещё 80 г.</li>
+                    <li>Белок: варёное яйцо или ложка творога.</li>
+                    <li>Заправка: 1 ч. л. масла + лимон, соль, перец.</li>
+                </ol>
+            </div>
+        </details>
+    </div>
+
+    <div class="meal">
+        <span class="meal-title">Заготовки на новую неделю <span class="badge b-cook">50 мин, активных 20</span></span>
+        Курица 1 кг • суп-пюре • гречка • 6 яиц
+        <details>
+            <summary>Порядок действий, чтобы уложиться в 50 минут</summary>
+            <div class="inner">
+                <ol>
+                    <li><b>0 мин.</b> Включите духовку на 200 °C. Поставьте кастрюлю с водой для яиц.</li>
+                    <li><b>5 мин.</b> Натрите курицу специями, отправьте в духовку на 30 минут. Таймер!</li>
+                    <li><b>10 мин.</b> Нарежьте овощи для супа, поставьте вариться на 20 минут.</li>
+                    <li><b>15 мин.</b> Яйца закипели — 9 минут и в холодную воду.</li>
+                    <li><b>20 мин.</b> Промойте и поставьте гречку (100 г + 200 мл воды, 15 минут под крышкой).</li>
+                    <li><b>30 мин.</b> Пробейте суп блендером, разлейте по контейнерам.</li>
+                    <li><b>40 мин.</b> Достаньте курицу, дайте остыть, нарежьте на порции по 150 г.</li>
+                    <li><b>50 мин.</b> Всё по контейнерам в холодильник. Неделя закрыта.</li>
+                </ol>
+                <div class="tip">Подпишите контейнеры маркером или малярным скотчем: «курица ПН», «суп ПН». Утром не придётся вспоминать.</div>
+            </div>
+        </details>
+    </div>
+</div>
+
+<!-- ================= SOS ================= -->
+<h2 id="sos">🆘 Если сил нет совсем</h2>
+<div class="sos">
+    <h3>Аварийный ужин за 2 минуты — без готовки и мытья посуды</h3>
+    <ul>
+        <li><b>Вариант 1:</b> творог 150 г + йогурт 2 ст. л. + корица. ~180 ккал, много белка.</li>
+        <li><b>Вариант 2:</b> 2 варёных яйца + огурец + чай. ~200 ккал.</li>
+        <li><b>Вариант 3:</b> кефир 250 мл + яблоко. ~180 ккал.</li>
+        <li><b>Вариант 4:</b> греческий йогурт 150 г + горсть размороженных ягод.</li>
+    </ul>
+    <div class="tip">Это <b>не срыв</b>, а нормальный запланированный ужин. Один такой день ничего не портит — портит только заказ еды «потому что я устала и всё пропало». Держите эти продукты в холодильнике всегда.</div>
+</div>
+
+<div class="rule" style="margin-top:30px;">
+    <b>Три правила недели:</b><br>
+    1. Вода — 1,5–2 л, стакан перед каждым приёмом пищи.<br>
+    2. Последний приём пищи за 3 часа до сна.<br>
+    3. Взвешивание — только утром в понедельник натощак. Каждый день весы врут из-за воды.
+</div>
+
+<p class="intro" style="margin-top:30px;">ΤΕΤΡΑΚΤΥΣ · регулярность важнее идеальности</p>
+
+</div>
+
+<script>
+(function(){
+    var boxes = document.querySelectorAll('.chk input');
+    var prog = document.getElementById('prog');
+    function save(){
+        try{
+            var st = {};
+            boxes.forEach(function(b){ st[b.dataset.id] = b.checked; });
+            localStorage.setItem('tetraktys_shop', JSON.stringify(st));
+        }catch(e){}
+    }
+    function update(){
+        var done = 0;
+        boxes.forEach(function(b){ if(b.checked) done++; });
+        prog.textContent = 'Куплено: ' + done + ' из ' + boxes.length +
+            (done === boxes.length ? ' — корзина собрана! 🌿' : '');
+    }
+    try{
+        var st = JSON.parse(localStorage.getItem('tetraktys_shop') || '{}');
+        boxes.forEach(function(b){ if(st[b.dataset.id]) b.checked = true; });
+    }catch(e){}
+    boxes.forEach(function(b){ b.addEventListener('change', function(){ save(); update(); }); });
+    document.getElementById('reset').addEventListener('click', function(){
+        boxes.forEach(function(b){ b.checked = false; });
+        save(); update();
+    });
+    update();
+})();
+</script>
+</body>
+</html>
