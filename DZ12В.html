@@ -186,11 +186,11 @@
   <div class="card">
     <h2>Как записывать ответы</h2>
     <div class="instructions">
-      <p>• <b>№1:</b> корни уравнения через точку с запятой или запятую (например, <span class="sym">2; 3; -4</span>).</p>
-      <p>• <b>№2:</b> числа (десятичные через запятую или точку).</p>
-      <p>• <b>№3:</b> интервалы. Пиши, например, <span class="sym">(2; +inf)</span> или <span class="sym">x > 2</span>.</p>
-      <p>• <b>№4:</b> пары чисел в формате <span class="sym">(x; y)</span>. Если решений нет — напиши <span class="sym">нет</span>. Если бесконечно много — напиши <span class="sym">x</span>.</p>
-      <p>• <b>№5, 6:</b> координаты вершины параболы в формате <span class="sym">(x; y)</span>.</p>
+      <p>• <b>№1:</b> корни через точку с запятой (например, <span class="sym">2; 3; -4</span>).</p>
+      <p>• <b>№2:</b> десятичные числа (можно с запятой или точкой).</p>
+      <p>• <b>№3:</b> неравенства в виде <span class="sym">x > 2</span>, <span class="sym">x <= 4</span>, <span class="sym">x < -2</span>.</p>
+      <p>• <b>№4:</b> пары чисел в виде <span class="sym">(3; 2)</span>. Если решений нет — <span class="sym">нет</span>. Если бесконечно много — <span class="sym">x</span>.</p>
+      <p>• <b>№5, 6:</b> вершина параболы в виде <span class="sym">(2; -1)</span>.</p>
       <p>• После проверки поля <b>блокируются</b>.</p>
     </div>
   </div>
@@ -525,74 +525,91 @@
   /* ── Нормализация ── */
   function normalizeAnswer(s){
     if(s === null || s === undefined) return '';
-    s = String(s).trim().toLowerCase()
+    return String(s).trim().toLowerCase()
       .replace(/ё/g,'е')
       .replace(/[хx]/g,'x')
       .replace(/,/g,'.')
       .replace(/\s+/g,'')
-      .replace(/inf|∞/g,'inf')
+      .replace(/∞/g,'inf')
+      .replace(/±/g,'')
       .replace(/\+\-|\-\+/g,'-');
-    return s;
   }
 
-  /* ── Парсинг значений ── */
+  /* ── Парсинг ── */
   function parseNumber(s){
     const n = parseFloat(normalizeAnswer(s));
     return isNaN(n) ? NaN : n;
   }
 
-  /* ── Проверка ── */
+  /* ── Умная проверка ── */
   function answersEqual(u, c){
+    if(u === undefined || u === null || c === undefined || c === null) return false;
     const normU = normalizeAnswer(u);
     const normC = normalizeAnswer(c);
+
     if(normU === normC) return true;
 
-    // Проверка интервалов
-    if(normC.indexOf('inf') !== -1 || normC.indexOf('<') !== -1 || normC.indexOf('>') !== -1){
-      let nu = normU.replace(/x/g,'');
-      let nc = normC.replace(/x/g,'');
-      nu = nu.replace(/[()\[\]]/g,'').replace(/;/g,'');
-      nc = nc.replace(/[()\[\]]/g,'').replace(/;/g,'');
-      
-      // Упрощенное сравнение для x > 2 и (2; +inf)
-      if(nc.includes('>2') && (nu.includes('>2') || nu.includes('2;inf') || nu.includes('2,+inf') || nu === '2inf')) return true;
-      if(nc.includes('<=4') && (nu.includes('<=4') || nu.includes('<=4') || nu.includes('4') && nu.includes('inf') && !nu.includes('<'))) return true;
-      if(nc.includes('<-2') && (nu.includes('<-2') || nu.includes('inf;-2') || nu.includes('-inf;-2'))) return true;
-    }
-
-    // Для систем
-    if(normC === 'x'){
-      return normU === 'x' || normU === '(x;x)' || normU === 'xy' || normU === 'любоеx' || normU === 'xлюбое';
-    }
-    if(normC === 'нет'){
-      return normU === 'нет' || normU === 'нетрешений' || normU === 'неткорней' || normU === '0' || normU === '∅';
-    }
-
-    // Для вершин (x;y)
-    if(normC.startsWith('(') && normC.endsWith(')')){
-      const uMatch = normU.match(/\(([^,]+),([^)]+)\)/);
-      const cMatch = normC.match(/\(([^,]+),([^)]+)\)/);
-      if(uMatch && cMatch){
-        const ux = parseFloat(uMatch[1]), uy = parseFloat(uMatch[2]);
-        const cx = parseFloat(cMatch[1]), cy = parseFloat(cMatch[2]);
-        return Math.abs(ux-cx) < 1e-9 && Math.abs(uy-cy) < 1e-9;
+    // 1. Неравенства
+    if(normC.indexOf('>') !== -1 || normC.indexOf('<') !== -1){
+      // Приводим оба к виду: оператор + число
+      const extractIneq = (str) => {
+        const m = str.match(/x?(<=|>=|<|>)(-?\d+(?:\.\d+)?)/);
+        return m ? {op: m[1], val: parseFloat(m[2])} : null;
+      };
+      const cu = extractIneq(normU);
+      const cc = extractIneq(normC);
+      if(cu && cc){
+        return cu.op === cc.op && Math.abs(cu.val - cc.val) < 1e-9;
       }
       return false;
     }
 
-    // Для множеств корней (2; 3; -4)
-    if(normC.includes('|')){
-      const cArr = normC.split('|').map(x=>parseFloat(x)).sort();
-      const uArr = normU.split(/[;|]/).map(x=>parseFloat(x)).sort();
-      if(cArr.length !== uArr.length) return false;
-      return cArr.every((val, i) => Math.abs(val - uArr[i]) < 1e-9);
+    // 2. «x» (беск. много) и «нет»
+    if(normC === 'x'){
+      return ['x','(x;x)','любоеx','xлюбое','xy','любоечисло'].indexOf(normU) !== -1;
+    }
+    if(normC === 'нет'){
+      return ['нет','нетрешений','неткорней','∅','0'].indexOf(normU) !== -1;
     }
 
-    // Обычные числа
+    // 3. Точки вида (x;y) — вершина или решение системы
+    if(normC.startsWith('(') && normC.endsWith(')') && normC.indexOf(';') !== -1){
+      const parsePoint = (str) => {
+        const m = str.match(/\(\s*(-?\d+(?:\.\d+)?)\s*;\s*(-?\d+(?:\.\d+)?)\s*\)/);
+        return m ? {x: parseFloat(m[1]), y: parseFloat(m[2])} : null;
+      };
+      const pu = parsePoint(normU);
+      const pc = parsePoint(normC);
+      if(pu && pc){
+        return Math.abs(pu.x - pc.x) < 1e-9 && Math.abs(pu.y - pc.y) < 1e-9;
+      }
+      return false;
+    }
+
+    // 4. Корни уравнения (несколько чисел через ; или |)
+    if(normC.indexOf('|') !== -1){
+      const extractNums = (str) => str.split(/[;|]/).map(x => parseFloat(x)).filter(x => !isNaN(x)).sort((a,b) => a-b);
+      const cu = extractNums(normU);
+      const cc = extractNums(normC);
+      if(cu.length !== cc.length) return false;
+      return cc.every((v, i) => Math.abs(v - cu[i]) < 1e-9);
+    }
+
+    // 5. Обычные числа
     const uv = parseFloat(normU), cv = parseFloat(normC);
     if(!isNaN(uv) && !isNaN(cv)) return Math.abs(uv - cv) < 1e-9;
 
     return false;
+  }
+
+  /* ── Извлечение правильного ответа ── */
+  function getCorrectAnswer(taskEl, field){
+    if(taskEl.dataset.answerA !== undefined){
+      return field === 'a' ? taskEl.dataset.answerA : taskEl.dataset.answerB;
+    }
+    if(taskEl.dataset.answer !== undefined) return taskEl.dataset.answer;
+    if(taskEl.dataset.answers !== undefined) return taskEl.dataset.answers;
+    return '';
   }
 
   /* ── Прогресс ── */
@@ -635,9 +652,8 @@
         if(st && st.status) return;
         const inp = taskEl.querySelector('input[data-field="'+f+'"]');
         const stEl = taskEl.querySelector('[data-status="'+f+'"]');
-        const correct = f === 'a' ? taskEl.dataset.answerA : taskEl.dataset.answerB;
+        const correct = getCorrectAnswer(taskEl, f);
         const val = inp.value.trim();
-        
         if(answersEqual(val, correct)){
           inp.classList.add('ok'); inp.disabled = true;
           stEl.className = 'status ok'; stEl.textContent = '✅ Верно!';
@@ -645,7 +661,7 @@
         } else {
           inp.classList.add('fail'); inp.disabled = true;
           stEl.className = 'status fail';
-          stEl.innerHTML = '❌ Неверно. Правильный ответ: <b>' + (f==='a' ? taskEl.dataset.answerA : taskEl.dataset.answerB) + '</b>';
+          stEl.innerHTML = '❌ Неверно. Правильный ответ: <b>' + correct + '</b>';
           state.tasks[id + f] = {value: val, status: 'fail'};
         }
       });
@@ -669,7 +685,7 @@
         if(!st || !st.status) return;
         const inp = taskEl.querySelector('input[data-field="'+f+'"]');
         const stEl = taskEl.querySelector('[data-status="'+f+'"]');
-        const correct = f === 'a' ? taskEl.dataset.answerA : taskEl.dataset.answerB;
+        const correct = getCorrectAnswer(taskEl, f);
         inp.value = st.value; inp.disabled = true;
         if(st.status === 'ok'){
           inp.classList.add('ok');
@@ -704,7 +720,7 @@
         const label = 'Задание ' + id + (hasB ? (f === 'a' ? ' (1)' : ' (2)') : '');
         if(st && st.status === 'ok'){ ok++; t += '✅ ' + label + '. Ответ: ' + st.value + '\n'; }
         else if(st && st.status === 'fail'){
-          const c = f === 'a' ? taskEl.dataset.answerA : taskEl.dataset.answerB;
+          const c = getCorrectAnswer(taskEl, f);
           t += '❌ ' + label + '. Ответ: ' + st.value + ' (правильный: ' + c + ')\n';
         } else t += '— ' + label + '. Ответ: — (не проверено)\n';
       });
@@ -753,9 +769,7 @@
       saveState();
     });
 
-    // Рисуем график для 2 задания
     buildGraph('graph-2', -2, 0, 2, 4);
-
     restoreChecked();
 
     document.getElementById('checkAllBtn').addEventListener('click', checkAll);
