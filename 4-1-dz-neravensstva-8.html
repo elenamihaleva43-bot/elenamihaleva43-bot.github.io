@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ΤΕΤΡΑΚΤΥΣ — ДЗ 4. Числовые неравенства (8 класс)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #073a35;
+            --bg-gradient: radial-gradient(circle at 50% 0%, #126b61 0%, #073a35 80%);
+            --turquoise: #1abc9c;
+            --mint: #7fffd4;
+            --gold: #f4d35e;
+            --coral: #ff6b6b;
+            --text-main: #f0fcf9;
+            --text-muted: #9ccfc7;
+            --card-bg: rgba(18, 107, 97, 0.4);
+            --border-color: rgba(26, 188, 156, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 40px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 58, 53, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 12px; }
+        .logo-symbol { font-family: 'Courier New', monospace; color: var(--gold); font-size: 10px; line-height: 1.1; letter-spacing: 4px; font-weight: bold; text-align: center; }
+        .logo-greek-box { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 2px 0; font-family: 'Times New Roman', serif; font-size: 16px; letter-spacing: 2px; color: var(--gold); font-weight: bold; line-height: 1; }
+
+        .header-right { display: flex; align-items: center; gap: 20px; font-family: 'Courier New', monospace; font-size: 14px; color: var(--mint); font-weight: bold; }
+        .progress-badge { background: rgba(26, 188, 156, 0.2); border: 1px solid var(--turquoise); padding: 4px 12px; border-radius: 20px; color: var(--gold); }
+
+        .container { max-width: 900px; margin: 20px auto; padding: 0 20px; flex: 1; width: 100%; }
+
+        .main-title { font-family: 'Times New Roman', serif; text-align: center; font-size: 26px; color: var(--gold); margin-bottom: 20px; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .subtitle { text-align: center; color: var(--mint); margin-bottom: 20px; font-family: 'Times New Roman', serif; font-size: 18px; }
+
+        .info-block { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 15px 20px; margin-bottom: 20px; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        .name-input-group { display: flex; align-items: center; gap: 15px; }
+        .name-input-group label { font-family: 'Times New Roman', serif; font-size: 18px; color: var(--mint); }
+        .name-input-group input { background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: var(--text-main); font-family: 'Georgia', serif; font-size: 16px; padding: 8px 12px; border-radius: 8px; outline: none; flex: 1; }
+        .name-input-group input:focus { border-color: var(--gold); }
+
+        .instruction-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+        .instruction-text b { color: var(--gold); }
+
+        .task-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .task-card.is-ok { border-color: #2ecc71; box-shadow: 0 0 15px rgba(46, 204, 113, 0.2); }
+        .task-card.is-fail { border-color: var(--coral); box-shadow: 0 0 15px rgba(255, 107, 107, 0.2); }
+
+        .task-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .task-number {
+            background: linear-gradient(135deg, var(--turquoise), #0e8c72);
+            color: #073a35;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 18px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(26, 188, 156, 0.3);
+        }
+        .task-text { font-family: 'Times New Roman', serif; font-size: 17px; color: var(--text-main); line-height: 1.5; }
+
+        .conditions {
+            font-size: 19px;
+            font-weight: bold;
+            color: var(--gold);
+            background: rgba(244, 211, 94, 0.08);
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 10px 0 15px 0;
+            text-shadow: 0 0 10px rgba(244, 211, 94, 0.35);
+            line-height: 1.5;
+        }
+        .conditions .katex { font-size: 1.05em; }
+
+        .number-line-svg {
+            width: 100%;
+            height: 90px;
+            cursor: crosshair;
+            display: block;
+            touch-action: manipulation;
+        }
+        .number-line-svg.locked {
+            cursor: default;
+            opacity: 0.95;
+        }
+        .line-axis { stroke: var(--mint); stroke-width: 2; }
+        .line-arrow { fill: var(--mint); }
+        .point-a, .point-b, .point-c { fill: var(--gold); }
+        .point-zero { stroke: var(--text-main); stroke-width: 2; }
+        .point-x { fill: var(--coral); stroke: #fff; stroke-width: 1.5; }
+        .label { fill: var(--text-main); font-family: 'Georgia', serif; font-size: 15px; }
+        .label-x { fill: var(--coral); font-family: 'Georgia', serif; font-size: 16px; font-weight: bold; }
+
+        .result-msg {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            display: none;
+        }
+        .result-msg.ok { display: block; background: rgba(46, 204, 113, 0.15); color: #2ecc71; border: 1px solid #2ecc71; }
+        .result-msg.fail { display: block; background: rgba(255, 107, 107, 0.15); color: var(--coral); border: 1px solid var(--coral); }
+
+        .actions-panel { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 30px; justify-content: center; }
+
+        .btn-action {
+            background: var(--card-bg);
+            border: 1px solid var(--turquoise);
+            color: var(--mint);
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .btn-action:hover { background: rgba(26, 188, 156, 0.2); color: var(--gold); }
+        .btn-action.primary { background: var(--turquoise); color: #073a35; border-color: var(--turquoise); font-weight: bold; }
+        .btn-action.primary:hover { background: var(--mint); }
+        .btn-action.danger { border-color: var(--coral); color: var(--coral); }
+        .btn-action.danger:hover { background: rgba(255, 107, 107, 0.1); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-box { background: #073a35; border: 1px solid var(--border-color); border-radius: 16px; padding: 25px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .modal-box h3 { color: var(--gold); font-family: 'Times New Roman', serif; margin-bottom: 15px; font-size: 22px; }
+        .modal-box p { color: var(--text-main); margin-bottom: 20px; font-size: 16px; }
+        .modal-box input { background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); color: var(--text-main); font-size: 18px; padding: 10px; border-radius: 8px; width: 100%; text-align: center; outline: none; margin-bottom: 15px; font-family: 'Courier New', monospace; }
+        .modal-box button { background: var(--turquoise); color: #073a35; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
+
+        @media (max-width: 600px) {
+            .header-right { flex-direction: column; gap: 5px; align-items: flex-end; }
+            .actions-panel { flex-direction: column; }
+            .btn-action { width: 100%; justify-content: center; }
+            .logo-symbol { font-size: 8px; }
+            .logo-greek-box { font-size: 12px; }
+            .conditions { font-size: 16px; padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-symbol">●<br>● ●<br>● ● ●<br>● ● ● ●</div>
+            <div class="logo-greek-box">ΤΕΤΡΑΚΤΥΣ</div>
+        </div>
+        <div class="header-right">
+            <span id="date-display"></span>
+            <span class="progress-badge" id="progress-badge">✅ 0 / 4</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="main-title">Домашнее задание</h1>
+        <h2 class="subtitle">Числовые неравенства (8 класс)</h2>
+
+        <div class="info-block">
+            <div class="name-input-group">
+                <label>👤 Имя ученика:</label>
+                <input type="text" id="student-name" placeholder="Введите ваше имя..." oninput="saveName()">
+            </div>
+        </div>
+
+        <div class="info-block">
+            <div class="instruction-text">
+                <b>Как выполнять:</b><br>
+                • Кликните по координатной прямой в том месте, где должна стоять точка \(x\).<br>
+                • После выбора точки ответ фиксируется — изменить его можно только через кнопку <b>«Сбросить всё»</b> (потребуется пароль).<br>
+                • Условия должны выполняться одновременно.
+            </div>
+        </div>
+
+        <div id="homework-container"></div>
+
+        <div class="actions-panel">
+            <button class="btn-action primary" onclick="checkAll()">✅ Проверить все ответы</button>
+            <button class="btn-action" onclick="copyResults()">📋 Скопировать</button>
+            <button class="btn-action" onclick="sendToMax()">💬 Отправить в Макс</button>
+            <button class="btn-action danger" onclick="openClearModal()">🔒 Сбросить всё</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="clear-modal">
+        <div class="modal-box">
+            <h3>Сброс всех ответов</h3>
+            <p>Введите пароль для сброса:</p>
+            <input type="password" id="clear-password" placeholder="****">
+            <br>
+            <button onclick="confirmClear()">Подтвердить</button>
+            <button style="background: transparent; color: var(--coral); margin-left: 10px;" onclick="closeClearModal()">Отмена</button>
+        </div>
+    </div>
+
+    <script>
+        const HOMEWORK_TASKS = [
+            { id: 9, a: 200, b: 520, zero: 350, correctRange: [200, 350], text: "-a + x > 0,\\; b - x > 0,\\; a^2 x < 0", labels: { a: 'a', zero: '0', b: 'b' } },
+            { id: 10, a: 180, b: 330, c: 540, correctRange: [180, 330], text: "a - x < 0,\\; -b + x > 0,\\; -x + c > 0", labels: { a: 'a', b: 'b', c: 'c' } },
+            { id: 12, a: 200, b: 340, zero: 500, correctRange: [340, 500], text: "x - a > 0,\\; x - b > 0,\\; -abx > 0", labels: { a: 'a', b: 'b', zero: '0' } },
+            { id: 15, a: 390, b: 540, zero: 250, correctRange: [250, 390], text: "x - a < 0,\\; x - b < 0,\\; \\frac{ax}{b} > 0", labels: { zero: '0', a: 'a', b: 'b' } }
+        ];
+
+        const STORAGE_PREFIX = 'tetraktys_hw_8_4_';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            document.getElementById('date-display').textContent = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ],
+                throwOnError: false
+            });
+
+            renderHomeworkLines();
+            loadState();
+        });
+
+        function renderHomeworkLines() {
+            const container = document.getElementById('homework-container');
+            HOMEWORK_TASKS.forEach(task => {
+                const card = document.createElement('div');
+                card.className = 'task-card';
+                card.id = `card-${task.id}`;
+                card.innerHTML = `
+                    <div class="task-header">
+                        <div class="task-number">${task.id}</div>
+                        <div class="task-text">На координатной прямой отмечены числа. Отметьте точку x так, чтобы выполнялись условия:</div>
+                    </div>
+                    <div class="conditions">\\(${task.text}\\)</div>
+                    <svg class="number-line-svg" id="line-${task.id}" viewBox="0 0 700 90"></svg>
+                    <div class="result-msg" id="status-${task.id}"></div>
+                `;
+                container.appendChild(card);
+                drawLine(task.id, task);
+                renderMathInElement(card.querySelector('.conditions'), {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError: false
+                });
+            });
+        }
+
+        function drawLine(id, task) {
+            const svg = document.getElementById(`line-${id}`);
+            const y = 50;
+            const arrowX = 680;
+            let html = `<line class="line-axis" x1="30" y1="${y}" x2="${arrowX}" y2="${y}"/>`;
+            html += `<polygon class="line-arrow" points="${arrowX},${y} ${arrowX-10},${y-5} ${arrowX-10},${y+5}"/>`;
+
+            const points = [];
+            if (task.a !== undefined) points.push({ x: task.a, label: 'a' });
+            if (task.b !== undefined) points.push({ x: task.b, label: 'b' });
+            if (task.c !== undefined) points.push({ x: task.c, label: 'c' });
+            if (task.zero !== undefined) points.push({ x: task.zero, label: '0' });
+
+            points.forEach(p => {
+                if (p.label === '0') {
+                    html += `<line class="point-zero" x1="${p.x}" y1="${y-8}" x2="${p.x}" y2="${y+8}"/>`;
+                } else {
+                    html += `<circle class="point-${p.label}" cx="${p.x}" cy="${y}" r="5"/>`;
+                }
+                html += `<text class="label" x="${p.x - 5}" y="${y + 25}">${p.label}</text>`;
+            });
+
+            svg.innerHTML = html;
+
+            svg.addEventListener('click', (e) => {
+                if (svg.classList.contains('locked')) return;
+                const rect = svg.getBoundingClientRect();
+                const scaleX = 700 / rect.width;
+                const x = (e.clientX - rect.left) * scaleX;
+                const clampedX = Math.max(30, Math.min(arrowX, x));
+                placePoint(id, clampedX, task);
+            });
+        }
+
+        function placePoint(id, x, task) {
+            const svg = document.getElementById(`line-${id}`);
+            const y = 50;
+
+            const oldPoint = svg.querySelector('.point-x');
+            const oldLabel = svg.querySelector('.label-x');
+            if (oldPoint) oldPoint.remove();
+            if (oldLabel) oldLabel.remove();
+
+            const point = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            point.setAttribute('cx', x);
+            point.setAttribute('cy', y);
+            point.setAttribute('r', '6');
+            point.setAttribute('class', 'point-x');
+            svg.appendChild(point);
+
+            const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            label.setAttribute('x', x - 5);
+            label.setAttribute('y', y - 15);
+            label.setAttribute('class', 'label-x');
+            label.textContent = 'x';
+            svg.appendChild(label);
+
+            const [min, max] = task.correctRange;
+            const isCorrect = (x > min && x < max);
+            const status = isCorrect ? 'ok' : 'fail';
+
+            svg.classList.add('locked');
+            applyResultUI(id, x, status);
+            saveResult(id, x, status);
+            updateProgress();
+        }
+
+        function applyResultUI(taskId, x, status) {
+            const card = document.getElementById(`card-${taskId}`);
+            const svg = document.getElementById(`line-${taskId}`);
+            const statusMsg = document.getElementById(`status-${taskId}`);
+
+            card.classList.remove('is-ok', 'is-fail');
+            card.classList.add(status === 'ok' ? 'is-ok' : 'is-fail');
+            svg.classList.add('locked');
+
+            if (status === 'ok') {
+                statusMsg.className = 'result-msg ok';
+                statusMsg.textContent = '✅ Верно! Точка x выбрана правильно.';
+            } else {
+                statusMsg.className = 'result-msg fail';
+                statusMsg.textContent = '❌ Неверно. ';
+            }
+        }
+
+        function checkAll() {
+            const unchecked = [];
+            HOMEWORK_TASKS.forEach(task => {
+                const svg = document.getElementById(`line-${task.id}`);
+                if (!svg.classList.contains('locked')) {
+                    unchecked.push(task.id);
+                }
+            });
+            if (unchecked.length) {
+                alert(`Ещё не отмечены точки в заданиях: №${unchecked.join(', №')}. Кликните по прямой.`);
+            } else {
+                alert('Все задания проверены!');
+            }
+        }
+
+        function saveResult(taskId, x, status) {
+            localStorage.setItem(STORAGE_PREFIX + 'x_' + taskId, x);
+            localStorage.setItem(STORAGE_PREFIX + 'status_' + taskId, status);
+        }
+
+        function saveName() {
+            const name = document.getElementById('student-name').value;
+            localStorage.setItem(STORAGE_PREFIX + 'student_name', name);
+        }
+
+        function loadState() {
+            const savedName = localStorage.getItem(STORAGE_PREFIX + 'student_name');
+            if (savedName) document.getElementById('student-name').value = savedName;
+
+            HOMEWORK_TASKS.forEach(task => {
+                const savedX = localStorage.getItem(STORAGE_PREFIX + 'x_' + task.id);
+                const savedStatus = localStorage.getItem(STORAGE_PREFIX + 'status_' + task.id);
+                if (savedX && savedStatus) {
+                    placePoint(task.id, parseFloat(savedX), task);
+                    applyResultUI(task.id, parseFloat(savedX), savedStatus);
+                }
+            });
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            let checkedCount = 0;
+            let okCount = 0;
+
+            HOMEWORK_TASKS.forEach(task => {
+                const status = localStorage.getItem(STORAGE_PREFIX + 'status_' + task.id);
+                if (status) {
+                    checkedCount++;
+                    if (status === 'ok') okCount++;
+                }
+            });
+
+            const badge = document.getElementById('progress-badge');
+            if (checkedCount === HOMEWORK_TASKS.length) {
+                badge.textContent = `✅ ${okCount} / ${HOMEWORK_TASKS.length} (Готово)`;
+                badge.style.color = okCount === HOMEWORK_TASKS.length ? '#2ecc71' : 'var(--gold)';
+            } else {
+                badge.textContent = `✅ ${okCount} / ${HOMEWORK_TASKS.length}`;
+            }
+        }
+
+        function generateReportText() {
+            const name = document.getElementById('student-name').value.trim() || 'Не указано';
+            const now = new Date();
+            const dateStr = now.toLocaleString('ru-RU');
+
+            let text = `📐 ОТВЕТЫ · ДЗ 4 · Числовые неравенства (8 класс)\n`;
+            text += `Дата: ${dateStr}\n`;
+            text += `Ученик: ${name}\n\n`;
+
+            let okCount = 0;
+
+            HOMEWORK_TASKS.forEach(task => {
+                const x = localStorage.getItem(STORAGE_PREFIX + 'x_' + task.id);
+                const status = localStorage.getItem(STORAGE_PREFIX + 'status_' + task.id);
+
+                if (status === 'ok') {
+                    text += `✅ Задание ${task.id}. Точка x поставлена верно (x = ${Math.round(x)}).\n`;
+                    okCount++;
+                } else if (status === 'fail') {
+                    text += `❌ Задание ${task.id}. Точка x поставлена неверно (x = ${Math.round(x)}).\n`;
+                } else {
+                    text += `— Задание ${task.id}. Не выполнено.\n`;
+                }
+            });
+
+            text += `\n✅ Итог: ${okCount} из ${HOMEWORK_TASKS.length} верно`;
+            return text;
+        }
+
+        function copyResults() {
+            const text = generateReportText();
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Текст скопирован в буфер обмена!');
+            }).catch(err => {
+                alert('Ошибка копирования: ' + err);
+            });
+        }
+
+        function sendToMax() {
+            const text = generateReportText();
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Текст скопирован! Сейчас откроется чат в Макс.');
+                window.open('https://max.ru/u/f9LHodD0cOLjga5OFLMq8VyyMVxwRMnAtUTfKxnMebvnxW-IcLDiq4PIfes', '_blank');
+            });
+        }
+
+        function openClearModal() {
+            document.getElementById('clear-modal').style.display = 'flex';
+            document.getElementById('clear-password').value = '';
+            document.getElementById('clear-password').focus();
+        }
+
+        function closeClearModal() {
+            document.getElementById('clear-modal').style.display = 'none';
+        }
+
+        function confirmClear() {
+            const pass = document.getElementById('clear-password').value;
+            if (pass === '2810') {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith(STORAGE_PREFIX)) {
+                        localStorage.removeItem(key);
+                    }
+                }
+                location.reload();
+            } else {
+                alert('Неверный пароль');
+                document.getElementById('clear-password').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
