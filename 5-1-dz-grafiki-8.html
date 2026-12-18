@@ -56,7 +56,7 @@
         .header-right { display: flex; align-items: center; gap: 20px; font-family: 'Courier New', monospace; font-size: 14px; color: var(--mint); font-weight: bold; }
         .progress-badge { background: rgba(26, 188, 156, 0.2); border: 1px solid var(--turquoise); padding: 4px 12px; border-radius: 20px; color: var(--gold); }
 
-        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; flex: 1; width: 100%; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; flex: 1; width: 100%; }
         .main-title { font-family: 'Times New Roman', serif; text-align: center; font-size: 26px; color: var(--gold); margin-bottom: 20px; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
         .subtitle { text-align: center; color: var(--mint); margin-bottom: 20px; font-family: 'Times New Roman', serif; font-size: 18px; }
 
@@ -77,13 +77,13 @@
         .task-number { background: linear-gradient(135deg, var(--turquoise), #0e8c72); color: #073a35; font-family: 'Courier New', monospace; font-weight: bold; font-size: 18px; width: 36px; height: 36px; display: flex; justify-content: center; align-items: center; border-radius: 8px; box-shadow: 0 4px 10px rgba(26, 188, 156, 0.3); }
         .task-text { font-family: 'Times New Roman', serif; font-size: 18px; color: var(--text-main); line-height: 1.5; }
 
-        .graphs-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 15px; margin: 15px 0; }
-        .graph-card { background: rgba(7, 58, 53, 0.5); border: 1px solid var(--border-color); border-radius: 16px; padding: 10px 8px 12px; text-align: center; flex: 1; min-width: 0; }
-        .graph-letter { font-size: 1.4rem; font-weight: 900; background: linear-gradient(135deg, var(--turquoise), #0e8c72); width: 36px; height: 36px; line-height: 36px; border-radius: 40px; color: #073a35; margin: 0 auto 8px; display: inline-block; }
-        .graph-card canvas { display: block; margin: 0 auto; background: rgba(7, 58, 53, 0.35); border: 1px solid var(--border-color); border-radius: 12px; width: 160px; height: 160px; }
+        .graphs-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 12px; margin: 15px 0; }
+        .graph-card { background: rgba(7, 58, 53, 0.5); border: 1px solid var(--border-color); border-radius: 16px; padding: 10px 6px 12px; text-align: center; flex: 1; min-width: 0; }
+        .graph-letter { font-size: 1.3rem; font-weight: 900; background: linear-gradient(135deg, var(--turquoise), #0e8c72); width: 34px; height: 34px; line-height: 34px; border-radius: 40px; color: #073a35; margin: 0 auto 8px; display: inline-block; }
+        .graph-card canvas { display: block; margin: 0 auto; background: rgba(7, 58, 53, 0.35); border: 1px solid var(--border-color); border-radius: 12px; width: 140px; height: 140px; }
 
         .variants-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 15px 0; }
-        .variant-item { background: rgba(26, 188, 156, 0.15); border: 1px solid var(--turquoise); padding: 6px 16px; border-radius: 40px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 15px; color: var(--gold); }
+        .variant-item { background: rgba(26, 188, 156, 0.15); border: 1px solid var(--turquoise); padding: 6px 16px; border-radius: 40px; font-family: 'Courier New', monospace; font-weight: bold; font-size: 14px; color: var(--gold); }
         .variant-item b { color: var(--mint); }
 
         .answer-wrapper { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
@@ -112,15 +112,15 @@
         .modal-box input { background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); color: var(--text-main); font-size: 18px; padding: 10px; border-radius: 8px; width: 100%; text-align: center; outline: none; margin-bottom: 15px; font-family: 'Courier New', monospace; }
         .modal-box button { background: var(--turquoise); color: #073a35; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
 
-        @media (max-width: 700px) {
+        @media (max-width: 800px) {
             .header-right { flex-direction: column; gap: 5px; align-items: flex-end; }
             .actions-panel { flex-direction: column; }
             .btn-action { width: 100%; justify-content: center; }
             .logo-symbol { font-size: 8px; }
             .logo-greek-box { font-size: 12px; }
-            .graphs-row { gap: 8px; }
-            .graph-card canvas { width: 110px; height: 110px; }
-            .variant-item { font-size: 13px; padding: 4px 12px; }
+            .graphs-row { gap: 6px; }
+            .graph-card canvas { width: 100px; height: 100px; }
+            .variant-item { font-size: 12px; padding: 4px 10px; }
         }
     </style>
 </head>
@@ -133,7 +133,7 @@
         </div>
         <div class="header-right">
             <span id="date-display"></span>
-            <span class="progress-badge" id="progress-badge">✅ 0 / 4</span>
+            <span class="progress-badge" id="progress-badge">✅ 0 / 6</span>
         </div>
     </header>
 
@@ -151,9 +151,9 @@
         <div class="info-block">
             <div class="instruction-text">
                 <b>Как записывать ответы:</b><br>
-                • В каждом задании даны 3 графика (A, B, C) и 3 варианта (1, 2, 3).<br>
-                • Введите три цифры подряд: первая — для A, вторая — для B, третья — для C.<br>
-                • Без пробелов и запятых. Например: <b>312</b>.
+                • В каждом задании даны 4 графика (A, B, C, D) и 4 варианта (1, 2, 3, 4).<br>
+                • Введите четыре цифры подряд: первая — для A, вторая — для B, третья — для C, четвёртая — для D.<br>
+                • Без пробелов и запятых. Например: <b>3124</b>.
             </div>
         </div>
 
@@ -185,48 +185,54 @@
                 title: "Прямые: определи знаки k и b",
                 type: "kb",
                 graphs: [
-                    { k: 0.85, b: 1.6 },
-                    { k: -0.9, b: 2.0 },
-                    { k: 1.2, b: -1.5 }
+                    { k: 1.2, b: 1.8 },
+                    { k: -1.0, b: 2.0 },
+                    { k: 1.0, b: -2.0 },
+                    { k: -1.2, b: -1.8 }
                 ],
                 variants: [
                     { num: 1, text: "k < 0, b > 0" },
                     { num: 2, text: "k > 0, b > 0" },
-                    { num: 3, text: "k > 0, b < 0" }
+                    { num: 3, text: "k > 0, b < 0" },
+                    { num: 4, text: "k < 0, b < 0" }
                 ],
-                answer: "213"
+                answer: "2134"
             },
             {
                 id: 2,
                 title: "Параболы: определи знаки a и c",
                 type: "ac",
                 graphs: [
-                    { a: -0.8, b: 0.5, c: 2.0 },
-                    { a: 0.9, b: -1.0, c: -2.0 },
-                    { a: 0.7, b: 0.8, c: 2.5 }
+                    { a: 0.8, b: 0.5, c: 2.0 },
+                    { a: -0.8, b: -0.5, c: 2.0 },
+                    { a: 0.7, b: 0.8, c: -2.0 },
+                    { a: -0.7, b: -0.8, c: -2.0 }
                 ],
                 variants: [
                     { num: 1, text: "a > 0, c < 0" },
                     { num: 2, text: "a > 0, c > 0" },
-                    { num: 3, text: "a < 0, c > 0" }
+                    { num: 3, text: "a < 0, c > 0" },
+                    { num: 4, text: "a < 0, c < 0" }
                 ],
-                answer: "312"
+                answer: "1324"
             },
             {
                 id: 3,
                 title: "Гиперболы: определи формулу",
                 type: "hyper",
                 graphs: [
-                    { k: 1, m: 1 },     // A: y = 1/x -> вариант 1
-                    { k: -1, m: 1 },    // B: y = -1/x -> вариант 2
-                    { k: 1, m: 3 }      // C: y = 1/(3x) -> вариант 3
+                    { k: 2, m: 1 },
+                    { k: -2, m: 1 },
+                    { k: 1, m: 2 },
+                    { k: -1, m: 2 }
                 ],
                 variants: [
-                    { num: 1, text: "y = 1/x" },
-                    { num: 2, text: "y = -1/x" },
-                    { num: 3, text: "y = 1/(3x)" }
+                    { num: 1, text: "y = -2/x" },
+                    { num: 2, text: "y = 2/x" },
+                    { num: 3, text: "y = 1/(2x)" },
+                    { num: 4, text: "y = -1/(2x)" }
                 ],
-                answer: "123"
+                answer: "2134"
             },
             {
                 id: 4,
@@ -235,14 +241,52 @@
                 graphs: [
                     { k: 2, b: 1 },
                     { k: -1, b: -2 },
-                    { k: 1, b: -3 }
+                    { k: 1, b: -3 },
+                    { k: -2, b: 2 }
                 ],
                 variants: [
                     { num: 1, text: "y = -x - 2" },
-                    { num: 2, text: "y = x - 3" },
-                    { num: 3, text: "y = 2x + 1" }
+                    { num: 2, text: "y = 2x + 1" },
+                    { num: 3, text: "y = x - 3" },
+                    { num: 4, text: "y = -2x + 2" }
                 ],
-                answer: "312"
+                answer: "2314"
+            },
+            {
+                id: 5,
+                title: "Смешанный набор: 2 прямые + 2 параболы",
+                type: "mixed",
+                graphs: [
+                    { type: "line", k: 1.2, b: 1.5 },
+                    { type: "parabola", a: 0.8, b: 0.5, c: 2.0 },
+                    { type: "line", k: -1.0, b: -2.0 },
+                    { type: "parabola", a: -0.7, b: 0.8, c: -2.0 }
+                ],
+                variants: [
+                    { num: 1, text: "k > 0, b > 0" },
+                    { num: 2, text: "a > 0, c > 0" },
+                    { num: 3, text: "k < 0, b < 0" },
+                    { num: 4, text: "a < 0, c < 0" }
+                ],
+                answer: "1234"
+            },
+            {
+                id: 6,
+                title: "4 разных графика: прямая, парабола, гипербола, корень",
+                type: "mixedall",
+                graphs: [
+                    { type: "line", k: 1.2, b: 1.5 },
+                    { type: "parabola", a: 0.8, b: 0.5, c: 2.0 },
+                    { type: "hyperbola", k: 2, m: 1 },
+                    { type: "root", b: 0 }
+                ],
+                variants: [
+                    { num: 1, text: "y = √x" },
+                    { num: 2, text: "k > 0, b > 0" },
+                    { num: 3, text: "a > 0, c > 0" },
+                    { num: 4, text: "y = 2/x" }
+                ],
+                answer: "2341"
             }
         ];
 
@@ -271,8 +315,8 @@
                     <div class="variants-list" id="variants-${task.id}"></div>
                     <div class="answer-wrapper">
                         <div class="input-row">
-                            <span>Ответ (3 цифры):</span>
-                            <input type="text" id="input-${task.id}" maxlength="3" placeholder="Например, 312" oninput="updateInput(this)">
+                            <span>Ответ (4 цифры):</span>
+                            <input type="text" id="input-${task.id}" maxlength="4" placeholder="Например, 3124" oninput="updateInput(this)">
                         </div>
                         <div class="status-msg" id="status-${task.id}"></div>
                     </div>
@@ -285,7 +329,7 @@
 
         function renderGraphs(task) {
             const container = document.getElementById(`graphs-${task.id}`);
-            const letters = ['A', 'B', 'C'];
+            const letters = ['A', 'B', 'C', 'D'];
             task.graphs.forEach((g, idx) => {
                 const card = document.createElement('div');
                 card.className = 'graph-card';
@@ -293,14 +337,22 @@
                 letterDiv.className = 'graph-letter';
                 letterDiv.innerText = letters[idx];
                 const canvas = document.createElement('canvas');
-                canvas.width = 160;
-                canvas.height = 160;
-                canvas.style.width = '160px';
-                canvas.style.height = '160px';
-                if (task.type === 'kb') drawLine(canvas, g.k, g.b);
+                canvas.width = 140;
+                canvas.height = 140;
+                canvas.style.width = '140px';
+                canvas.style.height = '140px';
+                if (task.type === 'kb' || task.type === 'formula') drawLine(canvas, g.k, g.b);
                 else if (task.type === 'ac') drawParabola(canvas, g.a, g.b, g.c);
                 else if (task.type === 'hyper') drawHyperbola(canvas, g.k, g.m);
-                else if (task.type === 'formula') drawLine(canvas, g.k, g.b);
+                else if (task.type === 'mixed') {
+                    if (g.type === 'line') drawLine(canvas, g.k, g.b);
+                    else if (g.type === 'parabola') drawParabola(canvas, g.a, g.b, g.c);
+                } else if (task.type === 'mixedall') {
+                    if (g.type === 'line') drawLine(canvas, g.k, g.b);
+                    else if (g.type === 'parabola') drawParabola(canvas, g.a, g.b, g.c);
+                    else if (g.type === 'hyperbola') drawHyperbola(canvas, g.k, g.m);
+                    else if (g.type === 'root') drawRoot(canvas, g.b);
+                }
                 card.appendChild(letterDiv);
                 card.appendChild(canvas);
                 container.appendChild(card);
@@ -451,9 +503,48 @@
             ctx.restore();
         }
 
+        function drawRoot(canvas, b) {
+            const w = canvas.width, h = canvas.height;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+            ctx.save();
+            ctx.fillStyle = "rgba(7, 58, 53, 0.35)";
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = "rgba(127, 255, 212, 0.18)";
+            ctx.lineWidth = 0.6;
+            for (let i = 0; i <= w; i += 20) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(w, i); ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = "#7fffd4";
+            ctx.moveTo(0, h/2); ctx.lineTo(w, h/2);
+            ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h);
+            ctx.stroke();
+            ctx.fillStyle = "#7fffd4";
+            ctx.beginPath(); ctx.moveTo(w-6, h/2-3); ctx.lineTo(w, h/2); ctx.lineTo(w-6, h/2+3); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(w/2-3, 6); ctx.lineTo(w/2, 0); ctx.lineTo(w/2+3, 6); ctx.fill();
+
+            const scale = 22;
+            const cx = w/2, cy = h/2;
+            ctx.beginPath();
+            let first = true;
+            for (let px = cx; px <= w; px++) {
+                let x = (px - cx) / scale;
+                if (x < 0) continue;
+                let y = Math.sqrt(x) + b;
+                let py = cy - y * scale;
+                if (py < 0 || py > h) { first = true; continue; }
+                if (first) { ctx.moveTo(px, py); first = false; } else { ctx.lineTo(px, py); }
+            }
+            ctx.strokeStyle = "#ff6b6b"; ctx.lineWidth = 2.8; ctx.stroke();
+            ctx.restore();
+        }
+
         function updateInput(input) {
             const id = input.id.replace('input-', '');
-            input.value = input.value.replace(/\D/g, '').slice(0, 3);
+            input.value = input.value.replace(/\D/g, '').slice(0, 4);
             localStorage.setItem(STORAGE_PREFIX + 'val_' + id, input.value);
         }
 
